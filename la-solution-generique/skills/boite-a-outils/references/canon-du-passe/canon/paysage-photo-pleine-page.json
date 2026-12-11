@@ -1,0 +1,91 @@
+{
+  "genre": "paysage-photo-pleine-page",
+  "description": "Brochure [societe] paysage (1092 x 630 pt), couverture et clôture sur photo pleine page, médaillon or [societe], textes blancs. Fractions de page en % (cx, larg, diam sur la largeur ; cy, haut sur la hauteur).",
+  "reference_canon": {
+    "fichier": "brochures/Client_societe_v4_1.pdf",
+    "mesure_le": "25/08/2026",
+    "largeur_rendu_px": 1923
+  },
+  "reference_controle": {
+    "fichier": "brochures/Client_Tables_societe_v3.pdf",
+    "mesure_le": "25/08/2026",
+    "ecarts_vs_canon": {
+      "cover.filet": "absent",
+      "cover.titre.cy": 72.2,
+      "cover.sousligne.cy": 76.8,
+      "cloture.lignebasse.cy": 85.3,
+      "medaillon.diam": 10.4
+    }
+  },
+  "tolerance_points": 0.5,
+  "facultatif": [
+    "cover.filet",
+    "cloture.titre"
+  ],
+  "obligatoire": [
+    "cover.medaillon",
+    "cover.titre",
+    "cover.sousligne",
+    "cloture.medaillon",
+    "cloture.lignebasse",
+    "bande_basse"
+  ],
+  "cover": {
+    "medaillon": {
+      "cx": 74.3,
+      "cy": 36.6,
+      "diam": 10.2
+    },
+    "titre": {
+      "cx": 74.2,
+      "cy": 73.4,
+      "haut": 2.0,
+      "larg": 18.0
+    },
+    "sousligne": {
+      "cx": 74.2,
+      "cy": 77.5,
+      "haut": 0.8,
+      "larg": 18.1
+    },
+    "filet": {
+      "cy": 68.6,
+      "cx": 74.3,
+      "larg": 18.9
+    },
+    "bande_basse": {
+      "y0": 97.6,
+      "haut": 2.4
+    }
+  },
+  "cloture": {
+    "medaillon": {
+      "cx": 50.0,
+      "cy": 45.0,
+      "diam": 10.2
+    },
+    "lignebasse": {
+      "cx": 49.9,
+      "cy": 85.9,
+      "haut": 0.6,
+      "larg": 9.9
+    },
+    "bande_basse": {
+      "y0": 97.6,
+      "haut": 2.4
+    }
+  },
+  "typographie_observee": {
+    "titre": "capitales, sans interlettrage, dernier mot en gras, blanc ~96 %",
+    "sousligne": "capitales interlettrées, blanc 55 à 70 %, contenu = géographie · millésime en chiffres romains",
+    "lignebasse": "capitales interlettrées, ~12,5 pt, ex. PARIS · RIVIERA · MMXXVI"
+  },
+  "interdits_mesures": [
+    "ligne de marque [societe] sur la cover",
+    "millésime en chiffres arabes (2026) en clair",
+    "titre en seconde langue",
+    "accroche de clôture",
+    "paragraphe de clôture",
+    "bloc contact en clôture (absent des références, gardé sur Paris v5 sous veto)"
+  ]
+}

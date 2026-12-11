@@ -1,0 +1,31 @@
+{
+  "_doc": "Modeles INACTIFS des serveurs MCP du compte (releve sur [noeud] le 10/12/2026). Remplacer chaque <A_REMPLIR ...> par le chemin de la machine cible, puis copier le bloc voulu sous mcpServers de la configuration MCP (Claude Code : ~/.claude.json ou .mcp.json du projet). Aucune valeur secrete ici, et il n'en faut aucune : ces serveurs tournent en local. Les connecteurs distants du compte ([noeud], LIVE_AGIR) sont des connecteurs claude.ai : ils s'ajoutent dans les reglages de claude.ai, pas ici.",
+  "mcpServers": {
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest", "--headless", "--browser", "msedge"]
+    },
+    "ddgs": {
+      "type": "stdio",
+      "command": "<A_REMPLIR chemin de ddgs.exe, installe par pip install ddgs dans un venv>",
+      "args": ["mcp"]
+    },
+    "docs-locale": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["<A_REMPLIR chemin de node_modules/@arabold/docs-mcp-server/dist/index.js>", "mcp", "--protocol", "stdio", "--no-telemetry", "--quiet", "--no-logo"],
+      "env": {"DOCS_MCP_TELEMETRY": "false", "DOCS_MCP_STORE_PATH": "<A_REMPLIR dossier de stockage de l'index>"}
+    },
+    "image-locale": {
+      "type": "stdio",
+      "command": "<A_REMPLIR python.exe du venv image-locale>",
+      "args": ["<A_REMPLIR chemin de serveur_mcp.py d'image-locale (depot l : outils de La Solution)>"]
+    },
+    "public-apis": {
+      "type": "stdio",
+      "command": "<A_REMPLIR python.exe du venv public-apis>",
+      "args": ["<A_REMPLIR chemin de serveur_mcp.py de public-apis>"]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "genre": "g3-fiche-photo-gauche",
+  "description": "Brochure [societe] gabarit G3 x genre B, page paysage 1920.96 x 1080.96 pt : fiche avec photo en fenêtre à gauche (cover centré, clippée) et colonne de texte à droite ; sommaire et cover/clôture pour leurs aplats. Valeurs en points (fenêtre) et en entiers pixel 0 à 255 (aplats), consommées par sonder_canon_page.py --canon.",
+  "reference_canon": {
+    "fichier": "https://travel.[societe].paris/img/paris-client/client_Tables_societe_v12.pdf",
+    "sha256_tete": "b8ac8022",
+    "mesure_le": "01/09/2026 (session Chat 2026-09-01#4, handoff R2 chat-forward/inbox/2026-09-01#4/000002.json)",
+    "rejoue_le": "03/09/2026 sur [noeud] (pymupdf 1.27.2.3, Python 3.14), pages 2, 3, 4, 5, 21, 46",
+    "source_gel": "doctrine/formats-brochures-societe.md section 3 (08/08/2026) : cadre photo 99 · 146,2 -> 960,8 · 933,8, fond fiche #D3D3D3, crème #E9E7E2"
+  },
+  "tolerance_points": 1.0,
+  "tolerance_niveaux": 0,
+  "page": [1920.96, 1080.96],
+  "fenetre": [99.0, 146.25, 960.75, 933.75],
+  "provenance_fenetre": "clip (get_cdrawings(extended=True), champ scissor, level 1), confirmée au pixel : photo de x 99 à 960 et de y 146 à 933, aplat dès x 961 et y 934",
+  "aplats": {
+    "fiche": {
+      "pixel": [211, 211, 211],
+      "fill_declare": [0.8275, 0.8275, 0.8275],
+      "note": "0,8275 x 255 = 211,01 : déclaration et rendu concordent"
+    },
+    "sommaire": {
+      "pixel": [232, 231, 226],
+      "fill_declare": [0.9137, 0.9059, 0.8863],
+      "note": "#E9E7E2 déclaré (0,9137 x 255 = 232,99), tronqué au rendu à 232 par PyMuPDF : la valeur pixel est le canon, la déclaration est la provenance"
+    },
+    "cover_cloture": {
+      "pixel": [42, 58, 74],
+      "fill_declare": [0.1686, 0.2275, 0.2902],
+      "note": "zinc #2b3a4a ; photo pleine page posée (-1.5, -0.75, 1921.5, 1081.5), aucune fenêtre clippée"
+    }
+  },
+  "debordements_observes": {
+    "note": "placements d'image (get_image_info) sur le v12, en EXEMPLE jamais en canon : le débordement varie avec le ratio de chaque photo (cover)",
+    "page_3": [-170.25, 146.25, 1230.0, 933.75],
+    "pages_4_5_46": [-60.75, 146.25, 1120.5, 933.75],
+    "page_21": [99.0, -18.0, 960.75, 1098.0]
+  }
+}

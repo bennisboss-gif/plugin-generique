@@ -1,0 +1,54 @@
+/* ============================================================================
+   Tokens d'identite maison « Lignee des competences » pour artefacts WEB.
+
+   SOURCE DE VERITE = le design.css canonique de la Lignee (cf fabrique-de-document
+   section 1) + son pont Office delivered/fabrique-de-document/office/palette.py.
+   Ce fichier est le PONT WEB : il transcrit les MEMES constantes (fer sombre + teal,
+   palette de statut a 5 etats, polices maison) en variables CSS consommables par
+   un artefact HTML/React autonome.
+
+   Principe souverain (fabrique) : on ne FORKE jamais l'esthetique. Si le design.css
+   canonique change, on met a jour ICI en un seul endroit. Les memes hex que palette.py
+   (IRON 13181C / INK 191D21 / TEAL 23A594 / SLATE 5E7488 ...), verifiables par diff.
+
+   Un artefact web qui veut l'identite maison inline ces :root au lieu de lier ce
+   fichier (un artefact livrable doit etre AUTONOME, un seul fichier). Le scaffolder
+   (scripts/build_artifact.py) fait l'inline automatiquement.
+   ============================================================================ */
+
+:root {
+  /* --- Identite de base (miroir palette.py / design.css) --- */
+  --maison-iron:  #13181C;   /* fond sombre, cartes techniques */
+  --maison-ink:   #191D21;   /* texte principal sombre */
+  --maison-teal:  #23A594;   /* accent maison, statut fait/actif */
+  --maison-paper: #FFFFFF;   /* fond clair, carte pour-les-nuls */
+  --maison-slate: #5E7488;   /* texte secondaire, statut ouvert */
+  --maison-mist:  #EAF0EF;   /* teal tres delave : bandes / en-tetes clairs */
+  --maison-faint: #C9D4D2;   /* filet / bordure discrete */
+
+  /* --- Palette de statut (max 5 etats, harmonisee teal) --- */
+  --maison-statut-fait:       #23A594;  /* teal   : fait / actif */
+  --maison-statut-en-cours:   #CF9A3F;  /* ambre  : en cours */
+  --maison-statut-ouvert:     #5E7488;  /* ardoise: ouvert */
+  --maison-statut-en-attente: #8A6FAE;  /* mauve  : en attente / differe */
+  --maison-statut-bloque:     #BF5A3C;  /* terre  : hold / bloque / risque */
+
+  /* --- Polices maison (avec repli systeme sur, comme palette.py) --- */
+  --maison-font-display: 'Manrope', 'Segoe UI', system-ui, sans-serif;     /* titres */
+  --maison-font-body:    'Spectral', Georgia, 'Times New Roman', serif;     /* corps */
+  --maison-font-mono:    'IBM Plex Mono', 'Consolas', ui-monospace, monospace; /* data */
+
+  /* --- Roles derives pour un artefact interactif --- */
+  --maison-bg:        var(--maison-iron);
+  --maison-surface:   #1B2228;   /* carte sur fond sombre */
+  --maison-surface-2: #222b32;   /* carte surelevee */
+  --maison-text:      #E7EDEC;   /* texte clair sur fond sombre */
+  --maison-text-dim:  #9DB0AD;   /* texte secondaire clair */
+  --maison-accent:    var(--maison-teal);
+  --maison-border:    #2C363D;
+
+  --maison-radius:    14px;
+  --maison-radius-sm: 8px;
+  --maison-gap:       16px;
+  --maison-shadow:    0 8px 28px rgba(0,0,0,.32);
+}

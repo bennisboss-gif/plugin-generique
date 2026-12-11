@@ -1,0 +1,13 @@
+{
+ "canon_commit": "5f0131cc",
+ "competences": 64,
+ "contenu_sha256": "ccdb57ec72d3a5e9cffdabaecaad2ae1c8599442efb13f39e19a0585f565a00e",
+ "date": "11/12/2026",
+ "empreintes": {
+  "_modeles-mcp": "2f3bf8b68cc727718fc39305b9047028dd3b2866479a57af1c5d1ce6175c33d6",
+  "boite-a-outils": "30eb3f98effbd4e6247db133393ed41b330a887f7e860ed1882ab75f509b9cd3",
+  "reponse-nette": "d593d8c93feea16d4568d51917e062c526d2632cca1b60b18619e867f917507d"
+ },
+ "recentre": true,
+ "version": "2026.1211.6"
+}

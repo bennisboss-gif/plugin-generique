@@ -1,0 +1,171 @@
+{
+  "_doc": "Fabrique de themes (mecanique theme-factory portee sous le standard maison). Un theme = une palette coherente + une paire de polices, applicable a N'IMPORTE QUEL artefact web. Le scaffolder build_artifact.py injecte le theme choisi en variables CSS :root. 'maison' est le theme par defaut et la reference d'identite (mirroir palette.py). Les autres sont des presets professionnels pour des artefacts a marque differente (dashboard client, mini-app, landing). On NE FORKE PAS l'identite maison : on CHOISIT un theme. Genere de zero = theme-factory peut aussi composer une palette neuve a la volee (voir SKILL.md section Fabrique de themes).",
+  "_schema": {
+    "label": "nom lisible (titre avant sigle)",
+    "mode": "dark | light",
+    "colors": "bg, surface, surface2, text, textDim, accent, accent2, border, plus 5 statuts",
+    "fonts": "display, body, mono (avec repli systeme)"
+  },
+  "themes": {
+    "maison": {
+      "label": "Maison (Lignee des competences)",
+      "mode": "dark",
+      "colors": {
+        "bg": "#13181C", "surface": "#1B2228", "surface2": "#222b32",
+        "text": "#E7EDEC", "textDim": "#9DB0AD", "accent": "#23A594", "accent2": "#CF9A3F",
+        "border": "#2C363D",
+        "statutFait": "#23A594", "statutEnCours": "#CF9A3F", "statutOuvert": "#5E7488",
+        "statutEnAttente": "#8A6FAE", "statutBloque": "#BF5A3C"
+      },
+      "fonts": {
+        "display": "'Manrope', 'Segoe UI', system-ui, sans-serif",
+        "body": "'Spectral', Georgia, serif",
+        "mono": "'IBM Plex Mono', 'Consolas', ui-monospace, monospace"
+      }
+    },
+    "ardoise": {
+      "label": "Ardoise (sobre, corporate clair)",
+      "mode": "light",
+      "colors": {
+        "bg": "#F6F8F9", "surface": "#FFFFFF", "surface2": "#EEF2F4",
+        "text": "#1B2733", "textDim": "#5E7488", "accent": "#2563EB", "accent2": "#0EA5A0",
+        "border": "#D7E0E6",
+        "statutFait": "#0EA5A0", "statutEnCours": "#D9920F", "statutOuvert": "#5E7488",
+        "statutEnAttente": "#7C5CCB", "statutBloque": "#D14A36"
+      },
+      "fonts": {
+        "display": "'Inter', 'Segoe UI', system-ui, sans-serif",
+        "body": "'Inter', 'Segoe UI', system-ui, sans-serif",
+        "mono": "'JetBrains Mono', 'Consolas', monospace"
+      }
+    },
+    "minuit": {
+      "label": "Minuit (dashboard data sombre)",
+      "mode": "dark",
+      "colors": {
+        "bg": "#0B1020", "surface": "#141B2E", "surface2": "#1C2740",
+        "text": "#E6ECF6", "textDim": "#8C9CC0", "accent": "#5B8DEF", "accent2": "#22D3A8",
+        "border": "#26314F",
+        "statutFait": "#22D3A8", "statutEnCours": "#F5B53D", "statutOuvert": "#8C9CC0",
+        "statutEnAttente": "#A78BFA", "statutBloque": "#F2604C"
+      },
+      "fonts": {
+        "display": "'Space Grotesk', 'Segoe UI', system-ui, sans-serif",
+        "body": "'Inter', 'Segoe UI', system-ui, sans-serif",
+        "mono": "'IBM Plex Mono', 'Consolas', monospace"
+      }
+    },
+    "papier": {
+      "label": "Papier (editorial chaleureux clair)",
+      "mode": "light",
+      "colors": {
+        "bg": "#FBF7F0", "surface": "#FFFFFF", "surface2": "#F3EBDD",
+        "text": "#2B2722", "textDim": "#8A7E6E", "accent": "#B8642E", "accent2": "#3E7C6B",
+        "border": "#E4D8C6",
+        "statutFait": "#3E7C6B", "statutEnCours": "#C68A2E", "statutOuvert": "#8A7E6E",
+        "statutEnAttente": "#9A6FA0", "statutBloque": "#B8543C"
+      },
+      "fonts": {
+        "display": "'Fraunces', Georgia, serif",
+        "body": "'Spectral', Georgia, serif",
+        "mono": "'IBM Plex Mono', 'Consolas', monospace"
+      }
+    },
+    "neon": {
+      "label": "Neon (tech vif, accent electrique)",
+      "mode": "dark",
+      "colors": {
+        "bg": "#0A0A0F", "surface": "#15151F", "surface2": "#1E1E2C",
+        "text": "#F0F0F8", "textDim": "#9A9AB0", "accent": "#7C3AED", "accent2": "#06D6A0",
+        "border": "#2A2A3C",
+        "statutFait": "#06D6A0", "statutEnCours": "#FFB627", "statutOuvert": "#9A9AB0",
+        "statutEnAttente": "#C77DFF", "statutBloque": "#FF5D73"
+      },
+      "fonts": {
+        "display": "'Sora', 'Segoe UI', system-ui, sans-serif",
+        "body": "'Inter', 'Segoe UI', system-ui, sans-serif",
+        "mono": "'JetBrains Mono', 'Consolas', monospace"
+      }
+    },
+    "foret": {
+      "label": "Foret (vert profond, naturel)",
+      "mode": "dark",
+      "colors": {
+        "bg": "#0E1A14", "surface": "#15271E", "surface2": "#1D3528",
+        "text": "#E4EFE8", "textDim": "#90AC9D", "accent": "#3DBB7E", "accent2": "#E0A458",
+        "border": "#264436",
+        "statutFait": "#3DBB7E", "statutEnCours": "#E0A458", "statutOuvert": "#90AC9D",
+        "statutEnAttente": "#A892D6", "statutBloque": "#D5683E"
+      },
+      "fonts": {
+        "display": "'Manrope', 'Segoe UI', system-ui, sans-serif",
+        "body": "'Spectral', Georgia, serif",
+        "mono": "'IBM Plex Mono', 'Consolas', monospace"
+      }
+    },
+    "corail": {
+      "label": "Corail (chaud, marketing clair)",
+      "mode": "light",
+      "colors": {
+        "bg": "#FFF6F3", "surface": "#FFFFFF", "surface2": "#FFE9E2",
+        "text": "#2A1E1A", "textDim": "#8A6F66", "accent": "#FF5A5F", "accent2": "#2EC4B6",
+        "border": "#F4D6CD",
+        "statutFait": "#2EC4B6", "statutEnCours": "#F4A300", "statutOuvert": "#8A6F66",
+        "statutEnAttente": "#A06CD5", "statutBloque": "#E5484D"
+      },
+      "fonts": {
+        "display": "'Poppins', 'Segoe UI', system-ui, sans-serif",
+        "body": "'Inter', 'Segoe UI', system-ui, sans-serif",
+        "mono": "'JetBrains Mono', 'Consolas', monospace"
+      }
+    },
+    "indigo": {
+      "label": "Indigo (SaaS confiance, clair)",
+      "mode": "light",
+      "colors": {
+        "bg": "#F7F8FC", "surface": "#FFFFFF", "surface2": "#ECEEFA",
+        "text": "#1A1F36", "textDim": "#5B6385", "accent": "#4F46E5", "accent2": "#0EA5E9",
+        "border": "#DDE1F3",
+        "statutFait": "#16A34A", "statutEnCours": "#D97706", "statutOuvert": "#5B6385",
+        "statutEnAttente": "#7C3AED", "statutBloque": "#DC2626"
+      },
+      "fonts": {
+        "display": "'Inter', 'Segoe UI', system-ui, sans-serif",
+        "body": "'Inter', 'Segoe UI', system-ui, sans-serif",
+        "mono": "'IBM Plex Mono', 'Consolas', monospace"
+      }
+    },
+    "ambre": {
+      "label": "Ambre (sombre chaud, premium)",
+      "mode": "dark",
+      "colors": {
+        "bg": "#161210", "surface": "#221C18", "surface2": "#2E2620",
+        "text": "#F2E9DF", "textDim": "#B09A86", "accent": "#E0A458", "accent2": "#3DBB9E",
+        "border": "#39302A",
+        "statutFait": "#3DBB9E", "statutEnCours": "#E0A458", "statutOuvert": "#B09A86",
+        "statutEnAttente": "#B68CD6", "statutBloque": "#D86A4A"
+      },
+      "fonts": {
+        "display": "'Fraunces', Georgia, serif",
+        "body": "'Spectral', Georgia, serif",
+        "mono": "'IBM Plex Mono', 'Consolas', monospace"
+      }
+    },
+    "monochrome": {
+      "label": "Monochrome (neutre, focus contenu)",
+      "mode": "light",
+      "colors": {
+        "bg": "#FAFAFA", "surface": "#FFFFFF", "surface2": "#F0F0F0",
+        "text": "#171717", "textDim": "#6B6B6B", "accent": "#171717", "accent2": "#525252",
+        "border": "#E2E2E2",
+        "statutFait": "#1F8A4C", "statutEnCours": "#B8860B", "statutOuvert": "#6B6B6B",
+        "statutEnAttente": "#6D5BA8", "statutBloque": "#B43A2E"
+      },
+      "fonts": {
+        "display": "'Inter', 'Segoe UI', system-ui, sans-serif",
+        "body": "'Inter', 'Segoe UI', system-ui, sans-serif",
+        "mono": "'JetBrains Mono', 'Consolas', monospace"
+      }
+    }
+  }
+}

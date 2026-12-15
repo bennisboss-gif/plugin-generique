@@ -164,7 +164,7 @@ il est parti tel quel dans la mission de l'ouvrier suivant.
 
 **Où ça mord ici.** Dans les lanceurs de tâche planifiée : `New-ScheduledTaskPrincipal` puis `Register-ScheduledTask` prennent des objets `CimInstance`, souvent stockés dans des variables courtes, et le script qui les construit boucle presque toujours sur quelque chose entre-temps.
 
-**Règle.** Dans un script PowerShell non trivial : **aucune variable d'une seule lettre**. Un nom explicite (`$principal`, `$declencheur`, `$reglages`), et la boucle prend un nom qui dit sa nature (`foreach ($tache in ...)`). Le coût est nul, le piège est silencieux.
+**Règle.** Dans un script PowerShell non trivial : **aucune variable d'une seule lettre**. Un nom explicite (`$principal`, `$declencheur`, `$reglages`), et la boucle prend un nom qui dit sa nature (`foreach ($tache in ...)`). Le coût est nul, le piège est silencieux. **Même règle pour une FONCTION (12/12/2026)** : un nom court peut être un ALIAS natif, et un alias passe AVANT une fonction du même nom. Mesuré sur `engine/anti_derive_gate.py --cloture` : la fonction `H` appelait en réalité `Get-History`, le snippet ne rendait rien et le gate verdissait par vacuité (« 0 nœud prouvé, 3 en file »). Fonction au nom long et préfixé (`AdgEmpreinte`), et un nœud joint mais muet est un refus, jamais un vert ; le banc `engine/test_anti_derive_gate.py` refuse toute variable d'une lettre dans le snippet.
 
 **Le TELL.** Une erreur de CONVERSION DE TYPE sur un paramètre dont la variable est courte, dans un script qui boucle : chercher la collision de casse **avant** de suspecter l'API.
 

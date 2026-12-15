@@ -26,7 +26,7 @@ Thèmes et requêtes :
 
 Synthèse : registre technique brut, dense, droit au but. Pour chaque item, l'angle est "qu'est-ce que ça change pour ma stack ou mon parc" (impact concret : faille à patcher, outil à tester, version à suivre). Pas de vulgarisation, il connaît le domaine.
 
-### un proche (registre vulgarisé), SCAFFOLD, à compléter après sa batterie [NOTÉ le 07/12/2026 : la batterie ci-dessous n'est portée ni par [competence-privee] ni par [competence-privee] (aucune mention du digest ni de cette batterie dans leurs corps, lus le 07/12/2026) : rien ne la fera poser ; routage proposé vers ces deux compétences]
+### un proche (registre vulgarisé), SCAFFOLD, à compléter après sa batterie [NOTÉ le 07/12/2026 : la batterie ci-dessous n'est portée ni par [competence-privee] ni par [competence-privee] (aucune mention du digest ni de cette batterie dans leurs corps, lus le 07/12/2026) : rien ne la fera poser ; routage proposé vers ces deux compétences] [RÉSOLU le 12/12/2026 : `[competence-privee]` la sert désormais (thème 8 « Ta veille ») ; voir « État au 12/12/2026 » plus bas]
 Ne PAS servir arXiv ni le brut technique. Thèmes pressentis (à confirmer) : `marketing-social`, `no-code-automation`, `agents-ia` (LangGraph, n8n, MCP), `luxe-voyage`. Sources : surtout des flux RSS de newsletters et blogs métier (à définir avec lui), plus GitHub pour les frameworks d'agents. Tant que sa batterie n'est pas remplie, le profil reste un gabarit : si un proche demande son digest avant, le lui dire et lui passer la batterie.
 
 Synthèse : registre vulgarisé, zéro jargon, "pourquoi + ce que ça te sert pour la boîte" (règle [competence-privee]). Traduire la tech en bénéfice métier concret.
@@ -36,6 +36,8 @@ Batterie d'intake un proche (à lui poser pour figer son profil) :
 - Des sources que tu suis déjà à intégrer (comptes, newsletters, sites, chaînes) ?
 - Le bon format : titre + 3 lignes "ce que ça change pour toi", plus court, ou détaillé ?
 - Fréquence de lecture habituelle : tous les jours · 2-3 fois/semaine · une fois/semaine ?
+
+**État au 12/12/2026.** Batterie POSÉE dans ce corps depuis son port au dépôt (25/06/2026, commit `b7e9f2ef5`), JAMAIS PASSÉE : aucune de ses réponses dans `[competence-privee]`. **Instrument qui fait foi** : cette batterie, servie à un proche par le thème 8 « Ta veille » de la Partie 1 d'`[competence-privee]` (ou ici directement s'il demande son digest avant) ; ses réponses vont à `[competence-privee]`, puis remplacent le gabarit ci-dessus. Le questionnaire des codes du métier et le reste de l'onboarding ne la remplacent pas : ils servent d'autres fins. La routine R18 digest-un proche (`state/automatisation-planifiee.md`) n'a écrit qu'un seul digest, le 04/07/2026 (`handoffs/automatisation-planifiee/2026-07-04T063656Z-digest-un proche.md`), et aucune tâche planifiée « digest » n'existe sur [noeud] au 12/12/2026 : elle ne produit plus rien depuis, donc ne sert aucun digest sur ce gabarit vide. Si elle est rallumée avant la batterie, elle sert le registre vulgarisé générique et le signale (dépendance écrite dans sa fiche).
 
 ## La recette de fetch (sources libres, endpoints vérifiés le 18/06)
 

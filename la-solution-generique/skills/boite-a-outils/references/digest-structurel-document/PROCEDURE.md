@@ -80,6 +80,10 @@ visibles ; les lire dans leur mise en page les rend invisibles.**
   seconde où il arrive. Le digest est un dérivé, donc il PÉRIME : si l'original bouge, le
   digest est faux et personne ne le voit. Le regénérer, jamais le rafistoler.
 - Il ne se **résume pas lui-même**. Un digest de digest est un résumé qui ne dit pas son nom.
+- Il n'est pas **MarkItDown**. Un fichier dont le sens tient à la mise en page, aux images, aux couleurs,
+  aux positions, à l'écriture manuscrite ou à des cellules fusionnées est REFUSÉ par la porte des 100 %
+  (`save-tokens-prevalidation-intelligente`, outil `porte_markitdown.py`) et revient ICI ; un fichier
+  qui passe la porte peut se convertir, le contrôle chiffré avant/après faisant foi (13/12/2026).
 
 ## 6. Le contrat de distribution
 

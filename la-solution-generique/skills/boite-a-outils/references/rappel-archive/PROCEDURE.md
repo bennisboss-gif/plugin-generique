@@ -19,6 +19,18 @@ description: >-
 
 Compétence-réflexe de RAPPEL sur la mémoire persistante parfaite. Jumelle-lectrice de **journal-de-bord** (qui CAPTURE chaque tour) : l'une écrit la mémoire, celle-ci la RETROUVE. La vérité cherchée vit dans l'**archive R2** (bucket `[bucket]`, préfixe `archive/`, index `archive/_INDEX.json`), pas dans l'outil de recherche de session.
 
+## Passe 0 : retrouver une conversation Chat passée (gravure du 13/12/2026)
+
+Avant toute passe de `chercher_archive`, dès qu'on cherche un échange Chat passé (« je retrouve pas la conversation », « on en avait parlé », une reprise sans id). Leçon `lessons/2026-12-12-une-conversation-chat-se-retrouve-par-son-id-pas-par-chercher-archive.md` ; promotion décidée le 27/08/2026, livrée le 13/12/2026.
+
+1. `[noeud]:sessions_view(all=true, hours=<large>)` : filtrer `focus` et `chantier` par un mot du sujet, trier par `last_seen` décroissant. C'est le à-rebours du Chat.
+2. `LIVE_AGIR:resoudre_conversation("<id>" ou "#N")` : rend titre, heure de Paris, label et clé `chat-conv/<id>.json`. Un `#N` nu peut viser deux jours : l'outil rend les deux candidats, retaper l'id exact.
+3. Le verbatim se lit par `[noeud]:lire_transcript("forward/forward-<AAAA-MM-JJ>-chat-<n>.jsonl")`, clé déduite de l'id `<AAAA-MM-JJ>#<n>`. `lire_transcript` refuse les clés `chat-conv/` (préfixes bornés à `archive/`, `forward/`, `backfill/`).
+4. Clé absente : le journal `[racine-locale]` sur [noeud] dit si la session a jamais poussé. Absente du journal = contenu perdu, et c'est une réponse.
+5. Seulement ensuite `chercher_archive`, pour le Code et pour le Chat déjà ingéré sous `[cle-archive]`.
+
+Borne mesurée le 13/12/2026 : `chercher_archive`, scope `all`, 12 713 documents, n'a rendu aucune session Chat de décembre sur un sujet dont deux sessions Chat parlent mot pour mot. Sa récence ne rend que du Claude Code, ses touches Chat datent de juin et juillet 2026. Une absence là ne prouve rien sur l'existence d'une conversation Chat.
+
 ## Centre de gravité : le RÉFLEXE (pas le script)
 
 Le script est le 20 % facile. Le piège mortel (vécu avec journal-de-bord : bâti, tourné 2 fois, abandonné faute de déclencheur) = un outil parfait jamais invoqué. La valeur est dans le DÉCLENCHEMENT au bon moment.
@@ -124,6 +136,10 @@ l'historique du fichier concerné, pas la phrase qui le décrit.
 > repo (archives/pj/) + R2, pointer ici. **Tant que non fait**, le résumé est un INDEX d'un intégral
 > hors-repo ». Le transcript était archivé à cet emplacement exact. La dette était soldée, le texte
 > l'annonçait encore ouverte, et personne ne pouvait le savoir en lisant le document.
+
+**LE CAS DU CORRECTIF (greffe du 12/12/2026, signal SIG-2026-08-01T002500Z-rappel-archive-declencheur-correctif).** Un correctif ne sent ni le « fait de notre histoire » ni l'« artefact réputé déjà exister » : il a l'air de travail neuf, et c'est là que les deux tells servent le plus. Ils valent donc aussi quand le diagnostic d'un tiers (pair, nœud, collègue, autre session) me pousse à réparer : celui qui diagnostique répare souvent déjà. Et le futur à la première personne prend ici la forme « je durcis », « je pousse », « dans la foulée », « je livre ça après » : une promesse datée, peut-être tenue avant que je la lise. **Geste, avant la première ligne du correctif** : `git fetch`, puis `git log origin/main -- <fichier>`, puis chercher un banc au nom du symptôme (`git grep -l <symptôme> -- engine/ '*banc*'`). Un appel d'outil contre une passe entière de réécriture.
+
+> **Mesure fondatrice (31/07-01/08/2026, pont AGIR de [noeud]).** Le message de diagnostic d'une autre session sur le bus disait « Je durcis `server.py` au dépôt dans la foulée ». Je l'ai lu, puis j'ai conçu, écrit, validé et déployé mon propre correctif ; le leur était sur `origin/main` depuis environ trois heures (commit `5898ad85`), avec un banc à cinq polarités qui testait l'ORDRE des gestes, mieux mesuré que le mien. Coût : un cycle complet de patch, pont à terre.
 
 **CE QUE CES DEUX TELLS ONT EN COMMUN, et pourquoi ils vont ensemble.** Dans les deux cas, le
 document est **cohérent, sincère et faux** - il n'y a aucune contradiction interne à repérer, aucune

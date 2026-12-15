@@ -17,9 +17,12 @@ Controles (echec BRUYANT, nomme le defaut) :
                       navigateur headless, attendre le rendu React, capturer une
                       capture + verifier que #root a du contenu et zero erreur console.
                       Absent -> on le DIT, on ne bloque pas (la preuve structurelle tient).
+  7. GRAPHIQUE      : si l'artefact dessine un graphique, aucun trait en pointilles : chaque serie
+                      (seuil compris) a sa couleur pleine (ordre 13/12/2026).
 
 Usage :
     py -3 qa_artifact.py chemin.html [--shot capture.png]
+    py -3 qa_artifact.py fichier.(html|js|svg|py) --graphique-seul   (controle 7 seul, tout fichier qui dessine)
 
 Code de sortie : 0 si tout passe (rendu optionnel inclus si dispo), 1 si un controle
 structurel echoue. Le rendu absent n'echoue PAS (fail-soft), il est signale.
@@ -114,7 +117,41 @@ def controle(path, html):
             prob.append("caractere U+FFFD present")
         res.append((False, "%s Encodage : %s" % (KO, " ; ".join(prob))))
 
+    # 7. Graphiques : une couleur pleine par serie, jamais de pointilles (ordre 13/12/2026)
+    pointilles = series_pointillees(html) if dessine_un_graphique(html) else []
+    if not dessine_un_graphique(html):
+        res.append((True, "%s Graphique : pas de graphique detecte" % OK))
+    elif pointilles:
+        res.append((False, "%s Graphique : trait en pointilles (%s) -> chaque serie, seuil compris, prend sa couleur "
+                    "distincte en trait plein, la legende reprend les memes couleurs" % (KO, ", ".join(pointilles))))
+    else:
+        res.append((True, "%s Graphique : aucun trait en pointilles" % OK))
+
     return res
+
+
+GRAPHIQUE_RE = re.compile(r"\bd3\.|new Chart\(|echarts|Plotly|vega|recharts|highcharts|<polyline|radar|"
+                          r"\baxis(?:Bottom|Left|Right|Top)\b|data-draw=|matplotlib|\bplt\.", re.I)
+
+
+def dessine_un_graphique(texte):
+    return bool(GRAPHIQUE_RE.search(texte))
+
+
+# Marqueurs de trait en pointilles, par bibliotheque (SVG/CSS/d3, Chart.js, canvas, Highcharts/ECharts,
+# Plotly, matplotlib). ponytail: detection textuelle ; un pointille calcule a l'execution lui echappe,
+# le regard sur la capture reste le dernier juge.
+_NUL = r"""(?!\s*["']?\s*(?:none|0\b|null|\[\s*\]|solid))"""
+POINTILLES_RE = re.compile(
+    r"""(?:stroke-dasharray|strokeDasharray|strokeDash\b|borderDash|setLineDash|dashStyle|\bdashes)\s*["']?\s*[:=,(]""" + _NUL + "|"
+    r"""["']?(?:dash|type)["']?\s*[:=]\s*["'](?:dot|dash|longdash|dashdot|dashed|dotted)|"""
+    r"""\blinestyles?\s*=\s*(?:["'](?:--|:|-\.|dashed|dotted)["']|\()|\bls\s*=\s*["'](?:--|:|-\.)["']|"""
+    r"""\bplt\.plot\([^)]*["'][a-z]?(?:--|:|-\.)["']""", re.I)
+
+
+def series_pointillees(texte):
+    """Marqueurs de pointilles trouves (distincts, dans l'ordre), vide si aucun."""
+    return list(dict.fromkeys(m.group(0) for m in POINTILLES_RE.finditer(texte)))
 
 
 def rendu_best_effort(path, shot):
@@ -151,11 +188,17 @@ def main():
     ap = argparse.ArgumentParser(description="QA obligatoire d'un artefact web (greffe B6).")
     ap.add_argument("artefact")
     ap.add_argument("--shot", default=None, help="chemin de capture si Playwright dispo")
+    ap.add_argument("--graphique-seul", action="store_true",
+                    help="seul le controle 7 (pointilles), sur tout fichier qui dessine un graphique (html, js, svg, py)")
     args = ap.parse_args()
 
     if not os.path.isfile(args.artefact):
         print("%s Fichier introuvable : %s" % (KO, args.artefact), file=sys.stderr)
         return 1
+    if args.graphique_seul:
+        p = series_pointillees(lire(args.artefact))
+        print(("%s Graphique : pointilles %s" % (KO, ", ".join(p))) if p else "%s Graphique : aucun trait en pointilles" % OK)
+        return 1 if p else 0
 
     html = lire(args.artefact)
     print("== QA artefact web : %s (%d octets) ==" % (args.artefact, len(html)))

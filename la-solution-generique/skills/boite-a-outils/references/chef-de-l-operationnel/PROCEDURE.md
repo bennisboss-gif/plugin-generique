@@ -607,6 +607,20 @@ Porteurs : ce corps ; sur Claude Chat Claude.ai, la ligne PORTE ZÉRO de /prefer
 
 automatisme: CÂBLÉ `engine/op_guard.py` (branche (g) `detect_tache_relais`, hook Stop enregistré sur les DEUX surfaces), banc `engine/test_op_guard.py` (familles `TACHE_RELAIS_POS/NEG`, `_mutant_sans_branche_relais`), copies `engine/op-guard-stop.py`, `engine/hooks/op-guard-stop.py` et LIVE `~/.claude/hooks/op-guard-stop.py` (même sha256). Plafond connu : une tâche recopiée ENTRE GUILLEMETS « » passe muette (le contenu cité est retiré pour ne pas mordre un compte rendu). Sur Claude Chat Claude.ai, aucune garde ne mord : la ligne PORTE ZÉRO de /preferences.md et ce corps portent seuls.
 
+<!-- greffe-phrase-a-choix-vide-2026-12-11 -->
+
+## Le BLANC à remplir, HUITIÈME forme du refilement (cas du 11/12/2026)
+
+Le cas. La phrase de reprise de la session 2026-12-11#23 finit par « Mon choix pour le critère U : », sans le choix. l'humain la colle dans une conversation neuve et répond, à 17:31 : « décide et pilote parce que je comprends pas grand chose. Je te rappelle juste que l'idée c'est qu'à chaque tâche/réponse, à chaque fois doit être utilisé ce qui fonctionne le mieux ». Détail et mesures : `lessons/2026-12-11-une-phrase-de-reprise-ne-laisse-jamais-un-choix-en-blanc.md` ; règle de la phrase : `bascule-reprise`, section du 11/12/2026.
+
+**Pourquoi les sept formes d'avant ne l'ont pas vue.** Toutes s'ancrent sur une MARQUE de surface : un point d'interrogation, un impératif, un vocabulaire d'approbation ou de choix. Le blanc n'en porte aucune : c'est l'ABSENCE de la valeur, au dernier endroit où personne ne la cherche. C'est la leçon du 23/08 rejouée d'un cran : une famille de gardes hérite du discriminant de son premier cas, et la forme suivante est celle qui n'a plus la marque.
+
+**La colonne 1 se juge sur l'OBJECTIF, jamais sur le mot.** Le mot « V1 » a fait ranger le choix en « réserve stratégique ». Or l'humain avait fixé l'objectif (utiliser au cas par cas ce qui fonctionne le mieux) ; choisir la RÈGLE DE MESURE ou la VOIE TECHNIQUE qui y mène est de l'exécution : je tranche, je le dis en une ligne, la phrase porte le choix retenu.
+
+**Test fermé, haiku-capable.** Ce que je m'apprête à laisser à l'humain est-il un choix de moyen (mesure, méthode, outil, ordre) vers un objectif qu'il a déjà écrit ? OUI : je le tranche. Et dans un texte qu'il va coller ailleurs, aucun choix ne reste en blanc, même stratégique : un vrai fork se pose AVANT, en question sèche dans le fil. Trois forks stratégiques ou plus sur un même plan : ils se posent par rondes au format de `grill-me` (5 questions au plus, ma reco sur chacune, « oui » l'accepte), jamais un par message.
+
+automatisme: CABLE G6, branche CHOIX EN BLANC de `engine/op_guard.py` (banc `engine/test_op_guard.py`, mutation comprise) + C22 de `engine/garde_de_sortie.py` (V9 du veto). crv: audit-ecosysteme-competences 2026-12-11#37.
+
 ## Surface vocale (conversation vocale de Claude Chat Claude.ai)
 
 - **Déclencheurs oraux.** Chef de l'opérationnel (CDO) se transcrit « cé dé o », « C D O », « sédéo », « le chef de l'opérationnel » ; « bypass » se transcrit « by pass », « baïpasse », « bye passe » ; « procuration » et « pilote » passent tels quels. La garde anti-nom-commun (« le pilote graphique ») vaut à l'oral comme à l'écrit.

@@ -141,6 +141,16 @@ Verbatim : « un hook et garde-fou sur toutes les apps qui anonymise ce qui doit
 
 Doctrine complète : `doctrine/anonymisation-avant-ia.md`. Leçon : `lessons/2026-09-27-un-texte-ne-part-vers-une-ia-hors-liste-blanche-qu-anonymise.md`.
 
+## Le portrait d'une personne sur le compte partagé (règle du 12/12/2026)
+
+Posée le 12/12/2026 par le propriétaire de cette compétence (signal SIG-2026-12-07T1900Z-confidentialite-portrait-d-un-tiers, relevé par le correcteur de `[competence-privee]`), en prolongement de `doctrine/degres-de-sensibilite.md`. Le compte Claude est partagé : n'importe qui peut ouvrir une conversation et demander un bilan sur quelqu'un d'autre. Défaut minimal et réversible, l'humain peut l'élargir.
+
+1. **Le bilan d'une personne lui appartient.** Le destinataire par défaut d'un bilan (`[competence-privee]` ou tout bilan approfondi) est la personne qu'il décrit, établie par `[competence-privee]` avant tout travail.
+2. **Demandé par un TIERS** (le bilan de quelqu'un d'autre que celui qui parle) : seul le volet professionnel adossé aux faits se sert (capacités, rigueur de travail, preuves traçables). Le profil psychologique, les bords à travailler et la synthèse intime ne se produisent pas sans l'accord exprès de la personne décrite, recueilli auprès d'elle et non supposé.
+3. **Rien ne migre d'une personne vers une autre.** Un bilan ne s'écrit ni dans le profil, ni dans les notes, ni dans un livrable d'une AUTRE personne ; une déduction sur quelqu'un ne devient jamais un fait de son profil sans sa confirmation (règle « confirmable » de `[competence-privee]`).
+4. **Le document personnel (le PDF souvenir et ses semblables)** se remet à la seule personne concernée. Il ne se verse pas dans le dépôt git ; il ne se range au `coffre-a-pieces` (canal chiffré) qu'à sa demande ; un fichier de travail intermédiaire qui en porte le contenu ne reste pas en clair sur un nœud partagé une fois la remise confirmée.
+5. **Vers une IA hors liste blanche**, un bilan est un texte qui désigne une personne : la section précédente s'applique (anonymiser, sinon refus).
+
 ## Instance de RÉFÉRENCE : VLC (le patron à copier)
 Premier cas concret livré le 24/07 : `mcp-server-agir/per-node/install-vlc.ps1` pose le MSI officiel PUIS durcit
 `%APPDATA%\vlc\vlcrc` AVANT tout 1er lancement -- `metadata-network-access=0`, `album-art=0`, `qt-updates-notif=0`,

@@ -716,6 +716,8 @@ Mémoire : `vehicule-executable-cmd-jamais-ps1-seul`, section du 28/08.
 
 **Exceptions.** Un nom de fichier, un identifiant ou un mot-clé de moins d'une ligne qu'on CITE sans le faire coller reste en code inline. Un texte de plus d'une ligne ne se cite jamais en code inline.
 
+**Corollaire, le lien : une livraison par lien non cliquable n'est pas une livraison (ordre du 21/08/2026, troisième plainte ; signal SIG-2026-08-21T2045Z).** Une adresse qu'on donne à OUVRIR se rend en lien Markdown cliquable `[libellé](https://...)`, le libellé dit ce qu'on ouvre ; jamais entre accents graves, jamais dans un bloc cerclé (le bloc de G20 sert au texte à COLLER, pas à l'adresse à ouvrir), jamais en texte nu à recopier. Un item livré par un lien non cliquable n'est pas LIVRE_A_VERIFIER : il reste A_LIVRER et se re-livre au tour même, lien réparé. Seul un chemin de fichier LOCAL reste en code (et porte son lien open-helper quand il est à ouvrir). Contrôle propriétaire : C9 de `garde-de-sortie`, section « Liens : cliquables, jamais en code » ; leçon `lessons/2026-08-21-un-lien-se-livre-cliquable-jamais-en-backticks.md`.
+
 Propriétaire de la phrase de reprise et exemple de rendu correct : `bascule-reprise`, section du 12/09/2026. Automatisme : `engine/hooks/reprise-surface-stop.py::detect_phrase_en_code_inline` (Stop, WARN, selftest deux polarités ; pose LIVE due) pour la phrase de reprise, seul texte à coller qu'un hook reconnaît sans lire l'intention ; pour le reste, la règle mord ici, au choix de la forme avant de produire. Leçon : `lessons/2026-09-12-un-texte-a-coller-se-rend-dans-un-bloc-cercle-jamais-en-code-inline.md`.
 
 

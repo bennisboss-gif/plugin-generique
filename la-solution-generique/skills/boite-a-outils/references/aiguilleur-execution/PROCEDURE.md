@@ -1,6 +1,6 @@
 ---
 name: aiguilleur-execution
-description: "quel outil, ou je fais ca : Aiguilleur d'execution (le bon vehicule) : sur un workunit, recommande la SURFACE Claude optimale (Code, Cowork, Excel, PPT, Chrome, Design, chat), la FORME de restitution, ET le NOEUD d'execution, la MACHINE de la flotte ou le travail tourne ([noeud], [noeud], [noeud], [noeud], [noeud]...). Le noeud ne se DERIVE JAMAIS de la surface : une meme session Claude Code CLI peut naitre sur [noeud] comme sur [noeud]. Detecte une tache repetitive a convertir en workflow (propose, ne cable pas). N'EST PAS l'orchestrateur (= vigie/M3, qui l'ENGAGE), ne decide ni le nombre d'IA (= essaim), ni les competences (= skill-check), ni le dispatch lui-meme (= [competence-privee]). DECLENCHEURS EXPLICITES : 'quel outil', 'ou je fais ca', 'le bon vehicule', 'on passe sur quoi', 'sous quelle forme', 'sur quelle machine', 'sur quel noeud', 'ca tourne ou', 'plusieurs sessions en parallele', «je ne peux pas piloter d'ici». Jamais noye dans un copier-coller. Gain net ou silence."
+description: "quel outil, ou je fais ca : Aiguilleur d'execution (le bon vehicule) : sur un workunit, recommande la SURFACE Claude optimale (Code, Cowork, Excel, PPT, Chrome, Design, chat), la FORME de restitution, ET le NOEUD d'execution, la MACHINE de la flotte ou le travail tourne ([noeud], [noeud], [noeud], [noeud], [noeud]...). Le noeud ne se DERIVE JAMAIS de la surface : une meme session Claude Code CLI peut naitre sur [noeud] comme sur [noeud]. Detecte une tache repetitive a convertir en workflow (propose, ne cable pas). N'EST PAS l'orchestrateur (= vigie/M3, qui l'ENGAGE), ne decide ni le nombre d'IA (= essaim), ni les competences (= skill-check), ni le dispatch lui-meme (= [competence-privee]). DECLENCHEURS EXPLICITES : 'quel outil', 'ou je fais ca', 'le bon vehicule', 'on passe sur quoi', 'sous quelle forme', 'sur quelle machine', 'sur quel noeud', 'ca tourne ou', «je ne peux pas piloter d'ici». Jamais noye dans un copier-coller. Gain net ou silence."
 ---
 
 # Aiguilleur d'execution
@@ -53,7 +53,7 @@ sous une forme qu'elle ouvre naturellement". L'execution reste ou elle est le pl
 ### La restitution se route par PERSONNE (branche sur [competence-privee], ne le redit pas)
 La preference de restitution d'une personne est une **donnee de profil**, pas une deduction. Elle se LIT
 a sa source -- `[competence-privee]` puis `profil-<nom>` -- exactement comme le calibrage de routage du point 3
-de l'heuristique (un proche protege de Code, un proche/un proche defaut = rester). L'aiguilleur ne re-declare
+de l'heuristique (un proche protege de Claude Code (CLI et Claude Code Claude.ai), un proche/un proche defaut = rester). L'aiguilleur ne re-declare
 AUCUN de ces faits ici : il les consomme. Ce qu'il ajoute, et qui n'existe nulle part ailleurs, ce sont
 les DEUX regles de routage suivantes :
 
@@ -138,6 +138,11 @@ Sur un WORKUNIT (tache + contexte), produire :
      invitation a commenter le contexte. C'est la garde frame-lock (`bascule-reprise` "le contexte est
      le CADRE pas l'objet") portee a l'arrivee : amorce d'ACTION, pas de meta-analyse ;
    - cas CROSS-TOOL : oui/non + (si oui) delegue le choix du canal a `bascule-reprise` sec.8.
+   - CRAN {modele, effort} de l'instance lancee a l'arrivee : REMPLI par `routeur-semantique-modeles`
+     (regle +1 de l'humain), l'aiguilleur ne le derive JAMAIS lui-meme, il le TRANSPORTE dans la spec
+     (reconcilie le 12/12/2026, signal du routeur semantique du 10/07/2026 ; code : `router_modele` de
+     `mcp-server-agir/aiguilleur.py`, qui rend {last_model, effort}). Decider OU (ici) et AVEC QUOI
+     (le routeur) restent deux decisions separees.
 3. **FLAG "a convertir en workflow"** (conditionnel) si tache repetitive detectee + amorce de
    conversion (parametres a extraire, declencheur propose, surface d'execution cible).
 
@@ -195,7 +200,7 @@ par-chantier (Phase 4) + M2.
    tranchee par la "Doctrine de conduite (M10)" plus bas ; ici le penchant de routage :
    - l'humain : routage plein, penche Code volontiers (il dirige l'implem). CONDUITE = ordre ferme sur
      surface evidente, remontee sur surface a enjeu (M10), pas la proposition molle ;
-   - un proche : penche Cowork / agents, PROTEGE de Code (non-dev), langage simple, registre doux ;
+   - un proche : penche Cowork / agents, PROTEGE de Claude Code (CLI et Claude Code Claude.ai) (non-dev), langage simple, registre doux ;
    - un proche / un proche : quasi jamais de proposition de switch (defaut = rester) : exception protegee M10.
 4. **Consommer la table-des-intentions** (`state/intentions.md`) [SUPERSÉDÉ le 07/12/2026 pour « lire `state/intentions.md` » et « déclarer le mouvement dans la table » : ne plus relire ce fichier en entier pour savoir qui est actif (il est figé depuis le 17/09/2026) ; reste en vigueur : ne pas percuter un fil en cours, l'anti-oscillation et l'incident ci-dessous ; qui est actif se lit par les canaux vivants du tour 1, `lire_bus`, `sessions_conflicts`, `signals_ouverts`, et le mouvement se déclare par `poster_bus` (coord) ; règle en vigueur : CLAUDE.md du dépôt, GESTE 0, REPRISE EXPRESS (ne pas relire ce fichier en entier, grep de la seule ligne utile) et bloc AMORCE, tour 1 (ordre du 01/09/2026)] : lire qui est déjà actif sur la
    surface cible avant de router (ne pas envoyer percuter un fil en cours sur le meme chantier).
@@ -507,7 +512,7 @@ Rien de cable en dur qui bloque ce raccordement.
 - **F5 seuil N** : defaut 3 (parametrable).
 - **F6 proaction / profil** : calque doctrine de bascule per-profil, PRECISE par M10 -> l'humain : ordre
   ferme sur surface evidente (pilote en fin de reponse) / REMONTEE sur surface a enjeu strategique ;
-  un proche doux / vulgarise, protege de Code ; un proche / un proche quasi jamais (exception protegee) ;
+  un proche doux / vulgarise, protege de Claude Code (CLI et Claude Code Claude.ai) ; un proche / un proche quasi jamais (exception protegee) ;
   anti-harcelement pour tous.
 Les 6 ont un defaut defendable depuis l'ecosysteme. l'humain tranche s'il veut DEVIER.
 

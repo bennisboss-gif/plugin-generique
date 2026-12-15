@@ -14,6 +14,11 @@ Sibling de `dossier-patchnote` dans la famille **Gouvernance** : même patron (u
 
 - **Vérité = la base R** : un document vivant persisté (`registre-chef-orchestre.md`, un par chantier), chiffré par le canal réseau (bascule-reprise §6), pointeur (liens + clé + sha256) en note de persistance. Il GROSSIT, il n'est jamais refait à zéro.
 - **Instrument = cette compétence** : la convention, l'anatomie, le protocole de mise à jour, le marqueur de fraîcheur, le pointeur. JAMAIS une seconde copie de l'état. En cas de divergence, **R prime, toujours**.
+- **Échelle de préséance des sources, par TYPE de fait** (greffée le 12/12/2026, promise par `bilan-de-raisonnement` depuis son premier passage et jamais posée jusque-là ; signal SIG-2026-12-07T1043Z-echelle-preseance). Quand deux sources se contredisent, on ne choisit pas la plus confiante, on choisit celle qui fait foi pour CE type de fait :
+  - **Fraîcheur** (qu'est-ce qui a bougé depuis ?) : les sources vivantes de La Solution d'abord, `dernier_handoff`, le bus, les signaux, `git log origin/main`, puis l'archive à rebours ; l'ordre détaillé est l'« Ordre des sources » de `bascule-reprise` (ordre du 10/08/2026).
+  - **Structure du chantier** (quels lots, quelles décisions, quel reste) : la base R, et le handoff-contrat qui la pointe.
+  - **État installé** (qu'est-ce qui tourne, qu'est-ce qui est posé) : le disque ou le nœud SONDÉ au moment du geste (`vigie`, live contre snapshot), jamais un document qui le décrit.
+  - **Mémoire** (notes, souvenirs de session) : un FILTRE en retard, jamais une source ; elle dit où regarder, pas ce qui est vrai.
 
 ## Anatomie de la base R (la colonne durable)
 
@@ -111,7 +116,7 @@ Quand un chantier explore une question dont la réponse n'est pas connue (quelle
 - Les **leçons REMONTENT l'arbre** : une leçon tirée d'une branche morte informe le nœud parent, donc les branches sœurs encore ouvertes n'y rejouent pas la même impasse. C'est la mécanique qui empêche l'exploration de tourner en rond, exactement le défaut que le registre corrige déjà sur l'ÉTAT (couches contradictoires), appliqué ici à la RECHERCHE.
 - **Coordinateur PERSISTANT, exécuteurs JETABLES** : un fil coordinateur tient l'arbre (les nœuds, les leçons remontées, le front ouvert) et survit ; les explorations de branche sont des exécuteurs jetables (un sous-agent, un run cloud, une passe) qui font UN nœud puis disparaissent en ne laissant que {résultat, preuve, leçon}. Le coordinateur est au registre ce que la base R est à l'état : la colonne durable ; les exécuteurs ne persistent rien d'autre que leur nœud. C'est la forme « recherche » du shared-nothing : un seul écrit l'arbre, les autres rendent un nœud.
 
-Composition : la **capitalisation** des leçons durables (graver / étudier / balayer une leçon au-delà du chantier) reste du ressort de `moisson-de-council` ; l'arbre ici est l'INSTRUMENT D'EXPLORATION d'un chantier (état de la recherche en cours), pas le puits terminal des leçons de l'écosystème. Le registre tient l'arbre vivant ; ce qui en sort de durable est routé, pas gravé ici. [src Harbor, Apache 2.0]
+Composition : la **capitalisation** des leçons durables (graver / étudier / balayer une leçon au-delà du chantier) reste du ressort de `moisson-de-council` ; l'arbre ici est l'INSTRUMENT D'EXPLORATION d'un chantier (état de la recherche en cours), pas le puits terminal des leçons de l'écosystème. Le registre tient l'arbre vivant ; ce qui en sort de durable est routé, pas gravé ici (entrée « la leçon qui remonte d'un nœud d'arbre d'hypothèses » de `moisson-de-council`, 12/12/2026). [src Harbor, Apache 2.0]
 
 ### Les 5 briques d'une boucle de chantier autonome (checklist)
 

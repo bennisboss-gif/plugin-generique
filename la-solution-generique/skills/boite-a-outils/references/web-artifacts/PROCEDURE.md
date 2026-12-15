@@ -83,6 +83,7 @@ Contrôles (échec **bruyant**, nomme le défaut, code de sortie 1) :
 4. **Interactif** : un script qui peuple `#root` (vanilla ou React).
 5. **Encodage** : meta utf-8, aucun caractère de remplacement (U+FFFD).
 6. **Rendu (best-effort)** : si Playwright est installé, ouvre l'artefact headless, attend le montage, vérifie que `#root` est peuplé et zéro erreur console, capture optionnelle. **Absent = signale, pas bloquant** (fail-soft : la preuve structurelle tient).
+7. **Graphique** : si l'artefact dessine un graphique, aucun trait en pointillés (section « Graphiques : une couleur pleine par série »).
 
 La QA est un **vrai gate** : testée en négatif (un artefact à import local + sans thème + sans JS échoue avec ses trois défauts nommés et un code de sortie 1), pas un tampon.
 
@@ -96,6 +97,14 @@ La QA est un **vrai gate** : testée en négatif (un artefact à import local + 
 - `artefact-test-dashboard-react.html` (react, thème ambre).
 
 **Ouvert et rendu en vivant** dans Chrome (via HTTP local) : le dashboard vanilla a monté instantanément (titre, 4 KPIs, 5 filtres, table de 5 chantiers avec statuts et avancement), et un **clic sur le filtre « En cours » a re-rendu la table aux 2 lignes correspondantes** -> le JS d'événement est live, l'artefact est interactif, pas une page statique. Le moteur vanilla s'ouvre aussi d'un simple double-clic (zéro CDN). (Test de la greffe, 27/06/2026. Chrome = Brave sur la flotte, et une vérification vivante se fait aujourd'hui dans le Brave de [noeud] : `skills/[competence-privee]/SKILL.md`, section « Chrome = Brave », et `lessons/2026-12-07-le-navigateur-a-piloter-est-celui-de-ls.md`.)
+
+## Graphiques : une couleur pleine par série, jamais de pointillés (ordre du 13/12/2026)
+
+Règle pour tout graphique qu'on dessine (radar, hexagone, courbes, barres), ici et dans toute compétence qui en fabrique :
+- chaque série prend SA couleur, distincte des autres et en trait PLEIN ; un seuil, une cible ou un ancien jalon tracés sur le graphique sont des séries comme les autres : leur propre couleur, trait plein ;
+- jamais une série en couleur et les autres en gris ou en pointillés : c'est exactement ce que l'humain refuse (13/12/2026 02:48, sur l'hexagone de la V1 : « utilise des couleurs différentes, pas une de couleur, et les deux autres en pointillés ça fou la rage je te l'ai déjà dis ») ;
+- la légende reprend les MÊMES couleurs, une pastille par série, dans l'ordre du dessin.
+Contrôle mécanique : quand l'artefact dessine un graphique, le contrôle 7 de `scripts/qa_artifact.py` échoue sur les marqueurs de pointillés des bibliothèques courantes (SVG et d3 `stroke-dasharray`, Chart.js `borderDash`, canvas `setLineDash`, ECharts `type: 'dashed'`, Highcharts `dashStyle`, Plotly `dash: 'dot'`, Vega `strokeDash`, matplotlib `linestyle='--'` ou `'r--'`) ; une valeur nulle (`none`, `0`, `solid`) passe ; un pointillé calculé à l'exécution lui échappe ; `--graphique-seul` l'applique à n'importe quel fichier qui dessine (html, js, svg, py). Banc à deux polarités : `scripts/test_series_pleines.py`. La différence des couleurs entre séries reste au regard sur la capture. Leçon : `lessons/2026-12-13-un-graphique-donne-a-chaque-serie-sa-couleur-pleine.md`.
 
 ## Composition (compose, ne double pas)
 - **fabrique-de-document** garde les **documents** (PDF weasyprint, Office natifs) et porte l'**identité maison canonique** (`design.css`, non versionné au dépôt, voir « Identité maison » ; `palette.py`). Ce skill RÉFÉRENCE cette identité (ne l'édite pas) et la transcrit pour le web. Frontière : doc à consommer/imprimer/éditer -> fabrique-de-document ; artefact **interactif** dans un navigateur -> ici.

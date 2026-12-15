@@ -219,7 +219,7 @@ Un nom de modele seul (`gpt5`, `opus`, `deepseek-reasoner`...) est une commande 
 
 ## MAP "type de stage -> (modele, effort)" [TABLE D'EFFORT CANONIQUE - SOURCE UNIQUE]
 
-Chaque stage du pipeline de rigueur porte son couple. Effort minimal par stage (la garde asymétrique peut arrondir au-dessus, jamais en dessous). **C'est la SEULE table d'effort canonique de l'essaim** ; tout autre artefact (dont le runner et son mapping `EFFORT` côté deploy) POINTE ICI et traduit ces niveaux en paramètres, sans recopier une table divergente. Extension connue : `routeur-semantique-modeles` (section « Rapport à la table MAP de l'essaim ») l'étend par l'axe MODÈLE Claude et la règle +1, en la pointant sans la recopier ; en conflit avec un plancher de rôle, MAX par axe, un plancher relève et ne plafonne jamais.
+Chaque stage du pipeline de rigueur porte son couple. Effort minimal par stage (la garde asymétrique peut arrondir au-dessus, jamais en dessous). **C'est la SEULE table d'effort canonique de l'essaim** ; tout autre artefact (dont le runner et son mapping `EFFORT` côté deploy) POINTE ICI et traduit ces niveaux en paramètres, sans recopier une table divergente. Extension connue : `routeur-semantique-modeles` (section « Rapport à la table MAP de l'essaim ») l'étend par l'axe MODÈLE Claude et la règle +1, en la pointant sans la recopier ; en conflit avec un plancher de rôle, MAX par axe, un plancher relève et ne plafonne jamais. CARVE-OUT des sièges FAMILLE CLAUDE (accepté le 12/12/2026, signal SIG-2026-07-10T044739Z) : leur couple (modèle, effort), fallback llm-council mono-modèle compris, se dérive par ce routeur (point de branchement d) ; il couvre le choix du TIER intra-famille Claude (part de l'étape S3) et l'effort (étape S4) ; le bump +1 reste intra-famille, donc la contrainte de DIVERSITÉ de S3 (familles et fournisseurs différents) et le COMBIEN restent ici, et les autres fournisseurs restent entièrement le territoire de l'essaim.
 
 | Type de stage | Effort minimal | Note |
 |---|---|---|
@@ -228,11 +228,11 @@ Chaque stage du pipeline de rigueur porte son couple. Effort minimal par stage (
 | Juge-president (elevation, etape 3) | high (plancher dur) | garde de role : un juge jamais sous high, MEME sur une requete "courante" |
 | Elevateur (etage CRV / Elevateur CT booste) | high (plancher dur) | elever sous-calibre = ne pas elever |
 | CRV (cycle rigoureux de verification) | high | la verification pre-prod ne se brade pas |
-| Council pre-conception | medium-high | selon enjeu, arrondi au-dessus dans le doute |
+| Council pre-conception | medium | releve a high selon enjeu, arrondi au-dessus dans le doute (un seul barreau de l'echelle a 5, jamais un cran « medium-high ») |
 | CT booste (#1 angles morts / #2 durabilite / #3 validation) | high | les 10 sieges portent chacun leur couple |
 | skill-check (front / back) | medium | audit de competences, releve si enjeu critique |
 
-Correspondance enjeu -> effort effectif (gravee une fois ici, traduite a l'identique par le runner) : **trivial = medium, courant = medium, important = high, critique = high**. Le **plancher de role** (juge-president / elevateur = high) PRIME sur l'enjeu : un juge sur une requete "courante" tourne quand meme a high. Cote runner, c'est `effort_for(enjeu, role)` qui applique d'abord l'enjeu puis releve au plancher de role - jamais l'inverse.
+Correspondance enjeu -> effort effectif (gravee une fois ici, traduite a l'identique par le runner) : **trivial = medium, courant = medium, important = high, critique = high**. Le **plancher de role** (juge-president / elevateur = high) PRIME sur l'enjeu : un juge sur une requete "courante" tourne quand meme a high. Cote runner, c'est `effort_for(enjeu, role)` qui applique d'abord l'enjeu puis releve au plancher de role - jamais l'inverse. Renvoi mutuel : le plancher enjeu du routeur (`routeur-semantique-modeles`, table de routage, ligne « PLANCHER enjeu », barreau du sommet / xhigh en reco pour critique, doctrine partagée ou irréversible) RELÈVE cette correspondance pour les sièges Claude ; pas de contradiction (MAX par axe, le plus haut gagne), et si l'une des deux échelles d'enjeu bouge, l'autre se relit dans la même opération.
 
 ---
 

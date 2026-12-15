@@ -116,12 +116,12 @@ Les rendre n'est pas un style, c'est du protocole, au même titre que le GESTE 0
 
 ## Clôture prononcée
 
-« fin » SEUL ou en PREMIER MOT d'un message, « fin de session », « on clôt », « fini pour aujourd'hui » déclenchent, AVANT toute autre chose dans la réponse, le protocole du corps bilan-de-livraison, rendu VISIBLE et coché item par item :
+« fin » SEUL ou en PREMIER MOT d'un message, « fin de session », « on clôt », « fini pour aujourd'hui » déclenchent le protocole du corps bilan-de-livraison, rendu VISIBLE et coché item par item, placé après la DURÉE (ligne 1) et la première ligne d'action ou de changement, puis LEDGER s'il y a un item, puis JAUGE ; ses neuf points s'affichent en paquets de cinq au plus, sans en omettre aucun. Copie alignée le 12/12/2026 sur `skills/bilan-de-livraison/SKILL.md`, section « Clôture prononcée : la checklist en neuf points » (corrections du 07/12/2026) ; en cas d'écart, ce corps-là gagne :
 
 1. Leçons durables listées avec la maison de chacune.
 2. Gravure : chemins au dépôt si le pont répond, sinon clés R2 du porteur et statut MOISSON RÉCOLTÉE · GRAVURE DUE, jamais MOISSON FAITE sans chemin.
 3. Parité : ligne AMORCE ou plugin.
-4. Bilan en deux registres (technique + une phrase claire).
+4. Bilan en deux registres (technique + une phrase claire) ; un reste porte toujours son acteur et son chemin, ce qui attend l'humain va au LEDGER.
 5. Marqueur [moisson-faite] ou [moisson-recoltee].
 6. Propagation au bus avec l'id.
 7. Handoff : fichier écrit ou contenu verbatim à écrire.

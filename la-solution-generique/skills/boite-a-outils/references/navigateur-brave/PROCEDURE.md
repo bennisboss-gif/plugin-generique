@@ -59,6 +59,7 @@ Cas fondateur : le 11/12/2026, quatre navigateurs connectés, une question a ét
 - Les liens que l'humain clique dans l'application s'ouvrent selon son réglage à lui (menu ⋯ du panneau navigateur, « Open links in built-in browser » ; Ctrl+clic ouvre son navigateur par défaut), jamais selon cette compétence.
 - Sur Claude Code, la règle est tenue par `engine/hooks/navigateur_de_l_humain_gate.py` (règle R8) et `engine/navigateur_brave_gate.py` ; sur Chat, c'est cette compétence qui la porte.
 - WhatsApp Web : `[competence-privee]` (deux canaux ; la ligne Dispatch ne passe pas par l'extension).
+- Le serveur MCP `chrome-devtools` du Claude Code CLI (posé le 13/12/2026 sur [noeud], [noeud], [noeud], [noeud], jamais [noeud] ; source `outils/outils-cmg/installer.py`) n'est PAS le navigateur de l'humain : il lance le Brave du nœud où tourne la session, `--headless` (zéro fenêtre), `--isolated` (profil jetable, aucune session de l'humain), statistiques d'usage et envoi à CrUX coupés. Il sert au débogage de nos pages (console, réseau, performance) ; un geste dans un compte connecté reste Claude in Chrome, selon les 4 gestes ci-dessus.
 - Brave ne se ferme ni ne se relance jamais : c'est le navigateur de l'humain. On ferme seulement les onglets qu'on a ouverts.
 
 ## CANARI

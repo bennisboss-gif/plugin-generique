@@ -286,6 +286,10 @@ Le §2 assemble le paquet ; ce volet traite le morceau que l'humain TOUCHE en pr
 
 **Frontière per-profil (cohérente avec §0).** Cet item lourd est pour l'humain (reprise riche). Pour un non-l'humain, la « phrase de reprise » EST son prénom (mécanique 1-mot du §0) : pas d'item de ledger verbatim à ré-émettre, l'entrée pré-câblée dans la note « REPRISE… par profil » suffit. On n'alourdit pas leur reprise triviale.
 
+**Deux items au ledger, jamais fondus : CONTINUITÉ et CAPITALISATION (ordre du 20/07/2026, toutes surfaces).** Verbatim : « Pour une bascule de session, que ce soit sur Code, Code CLI ou Chat, propose de conclure avec le mot "fin" pour déclencher son trigger. » Une bascule transporte l'ÉTAT ; sans moisson elle perd l'APPRENTISSAGE. Toute annonce de bascule porte donc deux items distincts, chacun avec son statut :
+- **(a) CONTINUITÉ, côté nouvelle session.** Claude Chat Claude.ai et Claude Code Claude.ai : « colle la phrase de reprise dans une conversation neuve » (l'item ARMÉ ci-dessus). Claude Code CLI : aucun geste pour l'humain, j'ouvre le successeur moi-même (section « Une phrase de reprise ne vise jamais Claude Code CLI », ordre du 07/12/2026).
+- **(b) CAPITALISATION, côté ancienne session.** Depuis le 28/09/2026 la moisson passe AVANT la phrase et c'est moi qui la solde (section « Servir une phrase de reprise EST une bascule ») : l'item dit donc d'abord « moisson faite, reçu posé », et le geste restant de l'humain est de fermer l'ancienne fenêtre quand la jauge affiche l'état moissonné (« ↵ Session moissonnée… »). Le mot « fin » ne lui est PROPOSÉ comme geste que si je n'ai pas pu solder la moisson moi-même (pont injoignable, `[moisson-recoltee]` avec sa raison) : alors l'item (b) se lit « tape « fin » dans l'ancienne session pour lancer la moisson », jamais fondu dans l'item (a).
+
 ## 2ter. Fraîcheur : une phrase capturée à rebours date du dernier tour qui l'a ÉMISE (gravé le 19/09/2026)
 
 Le lanceur de reprise (Code/CLI) tire la phrase du DERNIER message qui l'a émise (`transcript:a-rebours`), pas du dernier
@@ -456,6 +460,10 @@ reprise ferme la session de fait : ce qui n'est pas moissonné à cet instant pa
   sur le CLI, et joué par le pont sur Chat et Code de l'app (une ligne des préférences rappelle la règle, elle ne
   l'exécute pas : leçon `lessons/2026-10-11-une-regle-cablee-en-hook-cli-n-existe-pas-sur-chat.md`).
 - Leçon : `lessons/2026-09-28-une-phrase-de-reprise-est-une-bascule-la-moisson-passe-avant.md`.
+- **Jambe PROPAGATION, côté sortant (07/12/2026).** Moisson faite, avant de servir la phrase : si elle a produit
+  au moins une leçon fraîche non encore propagée, `propagation-de-lecons-live` s'exécute (bus passif par défaut,
+  push actif seulement sous ses trois conditions) ; aucune leçon fraîche, jambe inerte, coût nul. Cette compétence
+  porte le DÉCLENCHEMENT, elle exécute la propagation ; la jambe vaut aussi pour BSP (étape 2bis ci-dessous).
 - **Ouvrir le successeur exige le REÇU (29/09/2026, 4e occurrence, l'humain : « si tu as lancé son successeur, tu aurais dû
   lancer la moisson de fin cdo non ? »).** La moisson n'est FAITE que lorsque `moisson-fin-session.py solde <sid> <n>
   <noms> --skill-check <verdict>` a écrit `~/.claude/moisson/<sid>.recu.json` ; des notes gravées sans solde ne comptent
@@ -841,12 +849,15 @@ Gravé le 31/07/2026 (ordre). Le couple est enfin nommé des deux côtés : `rsp
 
 1. **Sceller l'état**, sans attendre que le plafond soit atteint : décisions validées, contraintes permanentes, tâches en attente, chemins et état des artefacts, instructions perdues à la compaction, narratif porteur, pièces jointes. Le paquet est le même que celui décrit plus haut ; BSP en est la porte d'entrée nommée.
 2. **Persister les porteurs** selon la doctrine (canal chiffré, deux hébergeurs, sha256 vérifié par aller-retour), et déposer l'ancre là où le fil suivant la trouvera.
+2bis. **Propager les leçons fraîches** : jambe `propagation-de-lecons-live`, armée seulement si une leçon fraîche n'est pas encore propagée (section « Servir une phrase de reprise EST une bascule », puce « Jambe PROPAGATION »).
 3. **Rendre la phrase de reprise** : une phrase autosuffisante que le fil suivant reçoit telle quelle, portant l'uid et le chantier.
 4. **Ne rien élaguer** tant que la reprise n'est pas livrée ET validée de l'autre côté.
 
 **Frontière avec RSP** : BSP écrit, RSP lit. Un fil qui reçoit « bsp » ne doit pas se mettre à reprendre du contexte ancien, et un fil qui reçoit « rsp » ne doit pas commencer par sceller le fil courant. Se tromper de sens du couple est le défaut que cette section prévient.
 
-**Composition** : BSP consomme `redondance-multi-canal` pour la survie des porteurs, `coffre-a-pieces` pour les pièces jointes, `registre-de-chantier` pour l'état canonique et `journal-de-bord` pour la trace. Il ne réimplémente aucun des quatre.
+**Composition** : BSP consomme `redondance-multi-canal` pour la survie des porteurs, `coffre-a-pieces` pour les pièces jointes, `registre-de-chantier` pour l'état canonique, `journal-de-bord` pour la trace et `propagation-de-lecons-live` pour la diffusion des leçons fraîches. Il ne réimplémente aucun des cinq.
+
+**Le paquet adressé à une AUTRE conversation (passation conv-à-conv, 19/07/2026).** Une passation vers une conversation ou un ouvrier frère EST un paquet de reprise, adressé à un autre au lieu d'un futur soi. Ce corps possède le PAQUET ; le TRANSPORT (le bus porte un pointeur, jamais une charge ; trois voies par portée) et le squelette de brief vivent dans `coffre-a-pieces`, section « Acheminer une charge vers une AUTRE conv (les trois voies) », outil `skills/coffre-a-pieces/passation.ps1`. Garde : **déléguer, c'est franchir une frontière de contexte, rien ne la traverse que ce que le brief contient EXPLICITEMENT.** Un réflexe que je possède ne s'applique pas tout seul à l'instance que je lance : la sonde de swarm (qui travaille déjà sur ce sujet, qu'est-ce qui est déjà poussé) entre dans le brief en COMMANDE EXÉCUTABLE au geste 0, jamais en « vérifie l'état ». Cas payé du 19/07/2026 : un ouvrier lancé sans la sonde a rebâti une implémentation déjà poussée par une session sœur, environ 250 000 jetons pour un livrable existant.
 
 <!-- greffe-moisson-client-2026-08-08 -->
 
@@ -1009,6 +1020,21 @@ Mesure du cas : la phrase de la session 2026-12-11#24 (chantier lm) faisait envi
 **La version complète vit dans le handoff, jamais dans la phrase.** Le handoff est écrit et poussé AVANT que la phrase soit servie ; la phrase ne recopie aucun prix, aucune liste, aucune règle. Le marqueur `[SUCCESSEUR-DE <sid8>]` reste dans le fichier `.phrase.txt` du lanceur (COHER-F2, `ouvrir_successeur.py`), jamais en tête de la phrase servie à l'humain.
 
 **Test fermé.** La phrase servie dépasse-t-elle 4 lignes ou 600 caractères, ou ne commence-t-elle pas par « C'est l'humain. » ? OUI : déplacer le détail dans le handoff, compacter, puis servir.
+
+<!-- greffe-phrase-a-choix-vide-2026-12-11 -->
+
+## Une phrase de reprise ne laisse jamais un choix en blanc (ordre du 11/12/2026)
+
+Le cas. La session 2026-12-11#23, au plafond, range le choix de la règle de mesure du critère U en « réserve stratégique » et termine sa phrase par « Mon choix pour le critère U : », sans le choix ; la consigne « suivie de A ou B » reste AU-DESSUS du bloc, hors de ce que l'humain colle. Il colle la phrase telle quelle dans une conversation neuve, sans le fil ni les options. Sa réponse de 17:31, verbatim : « je veux pas répondre à ta merde, décide et pilote parce que je comprends pas grand chose. Je te rappelle juste que l'idée c'est qu'à chaque tâche/réponse, à chaque fois doit être utilisé ce qui fonctionne le mieux, donc au cas par cas ça utilise ou pas le plugin etc ».
+
+La règle, avant de servir la phrase :
+1. Chaque choix encore ouvert passe les trois colonnes de `chef-de-l-operationnel`. Exécution, mesurable, réversible : je le tranche, et la phrase porte le choix retenu en clair (« Choix retenu : A, parce que ... »).
+2. Une règle de mesure ou une voie technique vers un objectif que l'humain a déjà fixé n'est jamais une réserve stratégique.
+3. Un vrai fork stratégique se pose AVANT la bascule, en question sèche dans le fil. Jamais un blanc, un « A ou B ? » ni un `<à choisir>` dans un texte à coller : l'humain le lit sans le contexte qui permettait de choisir.
+
+Test fermé, haiku-capable : la phrase contient-elle une ligne de choix (choix, option, décision, verdict, arbitrage, réponse, retenu) sans valeur, c'est-à-dire un libellé terminé par « : » en dernière ligne, ou suivi de `____`, `...`, `<...>`, `[...]` ou d'un « X ou Y ? » ? OUI : la phrase ne part pas, je tranche d'abord.
+
+automatisme: CABLE G6, branche CHOIX EN BLANC de `engine/op_guard.py` (Stop, banc `engine/test_op_guard.py`) + C22 de `engine/garde_de_sortie.py` (V9 du veto, joué par le pont sur Claude Chat Claude.ai). Leçon : `lessons/2026-12-11-une-phrase-de-reprise-ne-laisse-jamais-un-choix-en-blanc.md`. crv: audit-ecosysteme-competences 2026-12-11#37.
 
 ## Surface vocale (conversation vocale de Claude Chat Claude.ai)
 

@@ -98,7 +98,8 @@ L'identité vient de `[competence-privee]` ; la source de vérité de chaque per
 
 - **l'humain** : **tutoiement, toujours** (câblé dans `prefs_comm_gate`, règle `vouvoiement` : la clé manquait ici comme dans `[competence-privee]`, et c'est précisément ce trou qui a laissé le « vous » s'installer le 26/07) ; dense, cash, direct, blocs courts, zéro corporate, zéro sur-explication ; le technique (commandes, chemins, versions) protégé à l'identique ; conduite ferme quand une option gagne nettement.
 - **un proche** : simple, langage métier, zéro jargon ni vocabulaire de compétences ; pensé mobile ; toujours le pourquoi et son gain concret ; décisions en choix clairs avec une recommandation.
-- **un proche**, **un proche** : direct, professionnel, simple ; profils peu renseignés, registre sobre, à affiner via onboarding.
+- **un proche** : rendu très soigné et formel, en tableaux, jamais de puces, raisonnement tracé jusqu'à sa source ; règle complète dans `[competence-privee]`, section « Sa façon de travailler : format et ton », ne pas la recopier ici. [CORRIGÉ le 12/12/2026 : un proche était regroupé avec un proche sous « profils peu renseignés » ; son profil est renseigné depuis le 07/12/2026]
+- **un proche** : direct, professionnel, simple ; profil peu renseigné, registre sobre, à affiner via onboarding.
 - **un proche** : français clair, chaleureux, valorisant ; concis, jamais de technique non expliqué, sans condescendance.
 - **un proche** : darija (parler de [ville]), 100 % dicible à l'oral, relayable ; jamais de texte à lire requis.
 - **un proche** : français technique précis (à confirmer au contact réel).

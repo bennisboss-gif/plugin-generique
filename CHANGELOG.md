@@ -1,6 +1,6 @@
 # Journal des changements LSPG
 
-## 2026.1211.6 (11/12/2026, canon 5f0131cc)
+## 2026.1215.0 (15/12/2026, canon f10c9504)
 
 Depuis 2026.1211.0 : 2 ajoutee(s), 63 retiree(s), 0 modifiee(s).
 - Ajoutees : boite-a-outils, reponse-nette

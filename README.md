@@ -1,6 +1,6 @@
-# Plugin generique, version 2026.1211.6
+# Plugin generique, version 2026.1215.0
 
-LSPG : reponses nettes sur toute tache courante (exactes, completes, rien de non demande) et une boite a outils de 64 methodes de travail de La Solution, ouvertes a la demande ; modeles MCP du compte. Un seul plugin pour toutes les surfaces, sans donnees personnelles.
+LSPG : reponses nettes sur toute tache courante (exactes, completes, rien de non demande) et une boite a outils de 67 methodes de travail de La Solution, ouvertes a la demande ; modeles MCP du compte. Un seul plugin pour toutes les surfaces, sans donnees personnelles.
 
 ## Ajouter la marketplace
 

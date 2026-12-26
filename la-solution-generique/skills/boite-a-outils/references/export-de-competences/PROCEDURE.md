@@ -71,9 +71,9 @@ Ordre du 10/12/2026 (00:56) : « à la demande (déclenchement explicite, le mot
 **Voie en vigueur depuis le 15/12/2026, complétée le 26/12/2026.** Le lien donné est le dépôt PUBLIC `[compte-github]/plugin-generique`. Les gestes 1 et 2 ci-dessus ne valent que pour le dépôt privé et la pose sur [noeud], qui n'est plus demandée. Dans l'ordre :
 1. `python engine/lspg/lspg.py --sortie [racine-locale] --apres <version publiée> --recentrer`.
 2. Lire toutes les lignes nouvelles contre la version publiée : les gardes ne connaissent que les noms de leur dictionnaire. Un nom qui passe s'ajoute à `engine/lspg/cloison.py`, avec son piège au banc.
-3. `python work/lspg-public/publier_public.py <dossier>/<version>/lspg-<version>`. « contribution(s) pas encore reprise(s) » : une personne a proposé une amélioration, acceptée sur main ; jouer `engine/lspg/croisement.py`, la reprendre au canon, puis relancer avec `--repris <sha de main>`. Sans cela, la publication l'effacerait.
+3. `python work/lspg-public/publier_public.py <dossier>/<version>/lspg-<version>`.
 
-Le plugin porte `monter-son-ecosysteme` (source `engine/lspg/recentrage/monter-son-ecosysteme/`) : marketplace privée, serveurs MCP personnels, contributions.
+Le plugin porte `mon-plugin` (source `engine/lspg/recentrage/mon-plugin/`) : la personne crée son plugin privé à partir du générique, puis y mélange les nouveautés sans perdre ses changements. Pas de propositions vers le générique ni de serveurs MCP dans ce guide : décision du 26/12/2026.
 
 **Ne déclenche pas LSPG** : la mise à jour ordinaire du plugin La Solution (c'est `marketplace_sync.py`, automatique), un pack chiffré vers l'essaim multi-modèles (c'est l'export ci-dessus), la livraison d'UNE compétence (c'est `skill-forge`). Contrôle exécutable de l'organe : `python engine/lspg/test_lspg.py`. État du chantier : `state/lspg.md`.
 

@@ -1,14 +1,14 @@
 {
- "canon_commit": "bb63eea4",
+ "canon_commit": "72ec599d",
  "competences": 68,
- "contenu_sha256": "ecbd8f65497921b0971f513a06700d59d2953d68633113a9dba71ac51d667800",
+ "contenu_sha256": "c591009468b62c26b4e285bfe287b15dc75a366a1288a40996e5eedbc26747b1",
  "date": "26/12/2026",
  "empreintes": {
   "_modeles-mcp": "2f3bf8b68cc727718fc39305b9047028dd3b2866479a57af1c5d1ce6175c33d6",
-  "boite-a-outils": "b42287d4bd7d1b4c45e2b96b1d465d06e533c47a33a9dbcdad6a8372bcd5f530",
-  "monter-son-ecosysteme": "b58b68cc0d270221c9cb6f6d35609da66a4fb540f5f445361928926c4dd8df80",
+  "boite-a-outils": "4fa22c296ff3aec515a3ac40f9c703af1db51c895145f1e6ffb1d4ad9f345b4b",
+  "mon-plugin": "17cf9e99f05ba151a57ebdf0311452ab5b88967f39dd6614a44bda9268ceddcc",
   "reponse-nette": "d593d8c93feea16d4568d51917e062c526d2632cca1b60b18619e867f917507d"
  },
  "recentre": true,
- "version": "2026.1226.1"
+ "version": "2026.1226.2"
 }

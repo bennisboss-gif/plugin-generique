@@ -1,4 +1,4 @@
-# Plugin generique, version 2026.1226.1
+# Plugin generique, version 2026.1226.2
 
 LSPG : reponses nettes sur toute tache courante (exactes, completes, rien de non demande) et une boite a outils de 68 methodes de travail de La Solution, ouvertes a la demande ; modeles MCP du compte. Un seul plugin pour toutes les surfaces, sans donnees personnelles.
 
@@ -9,11 +9,10 @@ LSPG : reponses nettes sur toute tache courante (exactes, completes, rien de non
 - Claude Code : `claude plugin marketplace add <adresse de ce depot>` puis
   `claude plugin install la-solution-generique@la-solution-generique`
 
-## Faire le sien, ou contribuer
+## Faire le sien
 
-La competence `monter-son-ecosysteme` guide pas a pas : marketplace privee qui recoit les nouveautes d'ici, serveurs MCP
-personnels, proposition d'amelioration. Une pull request est publique et le reste : en retirer d'abord toute donnee
-personnelle ou professionnelle. Rien n'entre sans relecture.
+La competence `mon-plugin` cree un plugin prive a partir de celui-ci, puis y fait entrer les nouveautes d'ici sans perdre
+les changements de la personne. Il suffit de demander a Claude : « cree mon plugin ».
 
 ## Modeles MCP
 

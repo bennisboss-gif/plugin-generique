@@ -1,13 +1,14 @@
 {
- "canon_commit": "d34a4622",
+ "canon_commit": "bb63eea4",
  "competences": 68,
- "contenu_sha256": "3e8cd8844d9b2cbf9f7d6613763352daa6829675a0bb6f42dff7f24664718041",
+ "contenu_sha256": "ecbd8f65497921b0971f513a06700d59d2953d68633113a9dba71ac51d667800",
  "date": "26/12/2026",
  "empreintes": {
   "_modeles-mcp": "2f3bf8b68cc727718fc39305b9047028dd3b2866479a57af1c5d1ce6175c33d6",
-  "boite-a-outils": "aa6d573400d0989b864520a53cfdfbc33d109f05253ceda8be7ad7730d17f5de",
+  "boite-a-outils": "b42287d4bd7d1b4c45e2b96b1d465d06e533c47a33a9dbcdad6a8372bcd5f530",
+  "monter-son-ecosysteme": "b58b68cc0d270221c9cb6f6d35609da66a4fb540f5f445361928926c4dd8df80",
   "reponse-nette": "d593d8c93feea16d4568d51917e062c526d2632cca1b60b18619e867f917507d"
  },
  "recentre": true,
- "version": "2026.1226.0"
+ "version": "2026.1226.1"
 }

@@ -207,6 +207,7 @@ Chaque samedi à 05h10, la tâche Windows `[ecosysteme]-VeilleSkills` ([noeud], 
 2. 1 en attente ou plus : jouer les gestes 5 à 7 sur chacun, 3 au plus par session, `prendre` d'abord. Le verdict de l'IA locale est un tri sur les 7 000 premiers caractères du SKILL.md ; le geste 5 lit le dépôt entier et a le dernier mot.
 3. Livrer par `skill-forge`, puis écrire dans l'entrée du candidat `"integre": "JJ/MM/AAAA, <compétence touchée ou écarté : raison>"` et pousser. Sans ce champ, le candidat revient au prochain « sk bro ».
 
+
 Un besoin nouveau de l'humain ou d'un proche s'ajoute à `besoins.json`, en mots anglais, sans nom de client.
 
 **Hot et Trending ne sont plus des sources (fait du 21/12/2026).** Campagne LeaderboardCoup, publiée par JFrog et Vercel : environ 10 000 faux skills poussés en tête de ces deux listes, qui font lancer à l'agent un script voleur de mots de passe et de cookies sous Windows ; une partie portait trois audits « Pass ». Rejet immédiat, en plus des seuils du geste 4 : source en `surge.sh`, ou dépôt GitHub créé il y a moins de 60 jours. Sonde du 26/12/2026 sur [noeud], [noeud], [noeud], [noeud] et [noeud] : 0 SKILL.md contenant `surge.sh`.

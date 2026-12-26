@@ -68,6 +68,13 @@ Ordre du 10/12/2026 (00:56) : « à la demande (déclenchement explicite, le mot
 2. Livrer à l'humain : copier le dossier et l'archive sur [noeud] dans `[profil-utilisateur]<version>\` (R2 : `engine/r2_put.py` sur le nœud qui construit, `engine/r2_get.py --expect-sha256` sur [noeud]), vérifier l'empreinte sur [noeud], puis ouvrir l'Explorateur de fichiers de [noeud] sur ce dossier.
 3. Rendre la version, le nombre de compétences et le chemin du dossier. Code de retour 1 = validation rouge, rien n'est rendu : lire le rapport, corriger au canon, relancer.
 
+**Voie en vigueur depuis le 15/12/2026, complétée le 26/12/2026.** Le lien donné est le dépôt PUBLIC `[compte-github]/plugin-generique`. Les gestes 1 et 2 ci-dessus ne valent que pour le dépôt privé et la pose sur [noeud], qui n'est plus demandée. Dans l'ordre :
+1. `python engine/lspg/lspg.py --sortie [racine-locale] --apres <version publiée> --recentrer`.
+2. Lire toutes les lignes nouvelles contre la version publiée : les gardes ne connaissent que les noms de leur dictionnaire. Un nom qui passe s'ajoute à `engine/lspg/cloison.py`, avec son piège au banc.
+3. `python work/lspg-public/publier_public.py <dossier>/<version>/lspg-<version>`. « contribution(s) pas encore reprise(s) » : une personne a proposé une amélioration, acceptée sur main ; jouer `engine/lspg/croisement.py`, la reprendre au canon, puis relancer avec `--repris <sha de main>`. Sans cela, la publication l'effacerait.
+
+Le plugin porte `monter-son-ecosysteme` (source `engine/lspg/recentrage/monter-son-ecosysteme/`) : marketplace privée, serveurs MCP personnels, contributions.
+
 **Ne déclenche pas LSPG** : la mise à jour ordinaire du plugin La Solution (c'est `marketplace_sync.py`, automatique), un pack chiffré vers l'essaim multi-modèles (c'est l'export ci-dessus), la livraison d'UNE compétence (c'est `skill-forge`). Contrôle exécutable de l'organe : `python engine/lspg/test_lspg.py`. État du chantier : `state/lspg.md`.
 
 ## Le gain de l'un va à l'autre : plugin La Solution et plugin générique (ordre du 11/12/2026 07:32)

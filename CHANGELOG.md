@@ -1,5 +1,11 @@
 # Journal des changements LSPG
 
+## 2026.1226.1 (26/12/2026, canon bb63eea4)
+
+Depuis 2026.1226.0 : 1 ajoutee(s), 0 retiree(s), 1 modifiee(s).
+- Ajoutees : monter-son-ecosysteme
+- Modifiees : boite-a-outils
+
 ## 2026.1226.0 (26/12/2026, canon d34a4622)
 
 Depuis 2026.1215.0 : 0 ajoutee(s), 0 retiree(s), 1 modifiee(s).

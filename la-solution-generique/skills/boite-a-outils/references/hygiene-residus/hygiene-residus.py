@@ -295,7 +295,7 @@ def purger(cands):
         for x in listees:
             q = pathlib.Path(x)
             if not os.path.normcase(os.path.abspath(q)).startswith(racine) or not q.exists():
-                continue                         # hors reserve (rangement de l'humain) ou deja remis
+                continue                         # hors reserve (rangement de humain) ou deja remis
             if q.is_dir():
                 shutil.rmtree(q)
             else:
@@ -403,10 +403,10 @@ def selftest():
                    and (t / "tc/C--repo" / sid_mort / "scratchpad/a.txt").exists()))
         # Purge : seules les destinations LISTEES sous la reserve partent ; un ajout a la main reste.
         rb = t / "reserve" / "bureau"
-        dehors = f("Documents/Rangement du Bureau/2025-01-01/Notes-Projet/a-l'humain.md", ancien)
+        dehors = f("Documents/Rangement du Bureau/2025-01-01/Notes-Projet/a-humain.md", ancien)
         listee = f("reserve/bureau/2025-01-01/Archives-CI-Alertes/ALERTE-CI-1.txt", ancien)
         (rb / "2025-01-01" / "x-manifest.csv").write_text(
-            'Source,Destination\n"C:\\D\\a-l'humain.md","%s"\n"C:\\D\\ALERTE-CI-1.txt","%s"\n' % (dehors, listee),
+            'Source,Destination\n"C:\\D\\a-humain.md","%s"\n"C:\\D\\ALERTE-CI-1.txt","%s"\n' % (dehors, listee),
             encoding="utf-8")
         f("reserve/bureau/2025-03-01/Notes-Projet/listee.md", ancien)
         f("reserve/bureau/2025-03-01/ajout-a-la-main.txt", ancien)

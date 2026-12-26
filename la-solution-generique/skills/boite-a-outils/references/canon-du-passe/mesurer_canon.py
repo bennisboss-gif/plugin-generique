@@ -392,7 +392,7 @@ CLES_COMPAREES = {
 def comparer(canon: dict, m: dict, tol: float, miroir_ok: bool = True, ecarts=()) -> int:
     """Chaque élément du canon doit exister dans la mesure et tomber à ±tol points de % de page.
     Le miroir (side=left) est admis : cx est comparé à cx OU à 100-cx. Un élément listé dans les
-    écarts journalisés (clé "<page>.<élément>") est rendu 'veto', jamais FAIL : il attend l'humain."""
+    écarts journalisés (clé "<page>.<élément>") est rendu 'veto', jamais FAIL : il attend humain."""
     echecs = 0
     cles_veto = [a.split(" : ")[0].strip() for a in ecarts]
     for page in ("cover", "cloture"):

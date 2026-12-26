@@ -199,6 +199,25 @@ fichier », « il faudra le re-uploader » sont INTERDITES tant que la file d'in
 tentée sur TOUS les canaux et que chacun n'a pas échoué par une mesure. Demander à un humain de
 refaire un geste qu'un canal encore vivant permet d'éviter est une faute, pas une précaution.
 
+<!-- greffe-local-d-office-et-organe-hook-2026-12-16 -->
+## LOCAL D'OFFICE, CLOUD SOUS QUATRE CONDITIONS, ET UN ORGANE QUI NE DÉPEND PLUS DE MA MÉMOIRE (16/12/2026)
+
+Ordre, 16/12/2026 (session 2026-12-16#9), verbatim : « quand on te joint une QUELCONQUE pièce jointe ou qu'un quelconque élément que tu génère (peu importe le format) doit être sauvegardé, tu vas immédiatement le sauvegarder en local et dans certains cas surtout si c'est léger et que ça n'impacte pas le budget R2/GitHub en cloud lorsqu'il n'y a pas de données sensibles ou hautement sensibles dedans et que c'est justifié pour des raisons de rapidité ou de performances notables. » Il remplace l'ordre du 20/08/2026 (« ET en local ET sur le cloud ») et précise le point 2 de la section du 28/07/2026 : le cloud n'est plus un second rang systématique, c'est une exception.
+
+CAS PAYÉ. Session 2026-12-14#10 (un proche, séjour client) : deux exports WhatsApp de client, `WhatsApp_Chat_-_client_1.zip` et `WhatsApp_Chat_-_client_2.zip`, ont été LUS, résumés, et jamais versés au coffre. Session 2026-12-15#19 : la question du nombre de bagages n'a plus trouvé sa source. Le résumé ne portait pas les bagages, les octets étaient restés dans le bac à sable d'une autre conversation, et la session a redemandé les deux zips. La règle était écrite depuis le 14/08/2026 ; elle dépendait de ma mémoire au moment de la réception.
+
+Trois règles, chacune avec sa question fermée, sa sonde et son seuil :
+
+1. **LIRE N'EST PAS GARDER.** Question : la pièce que je viens de lire, d'extraire ou de résumer a-t-elle une ligne au coffre ? Sonde : `Select-String -Path delivered\coffre-a-pieces\_INDEX.jsonl -Pattern <sha256>` sur le nœud. Seuil : 0 ligne = pièce perdue, même si son contenu a servi. Un résumé ne remplace jamais la source : la question de demain porte sur le détail que le résumé a laissé.
+2. **LOCAL D'OFFICE.** Question : la pièce est-elle posée sur un nœud de la flotte ? `engine/coffre_pose.py` pose en local par défaut (nœud qui exécute, [noeud] et [noeud] inscrits « A TIRER »). Le cloud est l'option `--cloud "raison"`, que le script REFUSE si la pièce est `--sensible` ou pèse plus de 5 Mo. Une pièce jointe est sensible d'office. Le transit R2 n'est pas un stockage : `transit_r2.py pull` le supprime après le contrôle du sha256. Seuil : `"cloud": {"copie": true}` sur une pièce sensible = 0 ligne admise.
+3. **L'ORGANE, PAS [noeud] MÉMOIRE.** Le plugin la-solution-chat porte `hooks/coffre_garde.py` (source : `plugin-hooks/la-solution-chat/`, copiée par `engine/build_marketplace.py`). UserPromptSubmit injecte la liste des pièces sans reçu et le rappel G5 ; Stop bloque UNE fois la fin du tour tant qu'une pièce n'a pas de reçu ou que le G5 n'est pas fait ; PostToolUse note les livrables (SendUserFile, artefacts publiés) et les gestes G5. Sonde : `python engine/tests/test_coffre_garde.py`. Seuil : code 0 (16 cas, dont un sabotage qui doit rougir).
+
+GESTE, en quatre blocs : `python3 ${CLAUDE_PLUGIN_ROOT}/hooks/coffre_garde.py liste` imprime (1) les presign pour le pont AGIR, (2) les `curl -T` du bac à sable, (3) le tirage plus `coffre_pose.py --session <sid> --sensible`, (4) `coffre_garde.py recus`, qui lit les lignes `RECU-COFFRE` et pose les reçus par sha256. Le reçu est ce que le hook vérifie ; sans lui la pièce reste « en attente ».
+
+SONDE RÉTROACTIVE : `python engine/coffre_audit_pj.py --depuis <AAAA-MM-JJ>` relit les transcripts Chat et liste chaque pièce jointe absente du coffre. Code 1 = au moins une absente.
+
+Interdit maintenu (section du 26/08/2026) : « redépose-le », « renvoie les zips » restent interdits tant que (a) la conversation d'origine n'a pas été réveillée pour verser elle-même ses pièces, son bac à sable les garde jusqu'à 30 jours, et (b) chaque canal n'a pas échoué par une mesure.
+
 ## Surface vocale (conversation vocale de Claude Chat Claude.ai)
 
 - **Déclencheurs oraux.** « garde ce fichier », « ressors le fichier », « ressors-moi le fichier », « le fichier que je t'avais donné », « le coffre à pièces », « coffre à pièce », « passation », « passe ça à une autre conversation ».

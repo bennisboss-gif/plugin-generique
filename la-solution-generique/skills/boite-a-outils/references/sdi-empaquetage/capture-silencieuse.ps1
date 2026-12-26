@@ -24,13 +24,13 @@
 #
 # POURQUOI CE MODE EXISTE : ce script, en mode 1 image, a servi a valider un livrable ANIME (un logo
 # qui se reveille au passage d'une barre, une pulsation, une progression). Une image FIGEE ne prouve
-# RIEN d'un mouvement -- l'humain a du signaler lui-meme qu'il n'avait jamais vu bouger ce qu'on
+# RIEN d'un mouvement -- humain a du signaler lui-meme qu'il n'avait jamais vu bouger ce qu'on
 # s'appretait a figer. La capture silencieuse avait donc resolu "ne pas faire flasher", et cree du
 # meme coup un nouveau faux-positif : la preuve figee d'une chose qui bouge.
 #
 # CE QU'IL PRODUIT : N images de la MEME fenetre vivante, prises a intervalle regulier (un seul
 # lancement -- c'est le TEMPS qui passe, pas l'application qu'on relance), plus un lecteur .html
-# AUTONOME (images en base64, zero dependance, ouvrable d'un double-clic) ou l'humain voit BOUGER le
+# AUTONOME (images en base64, zero dependance, ouvrable d'un double-clic) ou humain voit BOUGER le
 # rendu, dans sa technologie CIBLE, AVANT qu'on le fige.
 #
 # [noeud] GARDE QUI COMPTE (jumelle de la garde "capture quasi vide") : si toutes les images sont
@@ -433,5 +433,5 @@ else {
 
   ""
   "Lecteur autonome ecrit : $lecteur"
-  "  -> a OUVRIR devant l'humain : c'est lui qui montre le mouvement. Les .png seuls ne le prouvent pas."
+  "  -> a OUVRIR devant humain : c'est lui qui montre le mouvement. Les .png seuls ne le prouvent pas."
 }

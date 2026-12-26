@@ -1,5 +1,10 @@
 # Journal des changements LSPG
 
+## 2026.1226.0 (26/12/2026, canon d34a4622)
+
+Depuis 2026.1215.0 : 0 ajoutee(s), 0 retiree(s), 1 modifiee(s).
+- Modifiees : boite-a-outils
+
 ## 2026.1215.0 (15/12/2026, canon f10c9504)
 
 Depuis 2026.1211.0 : 2 ajoutee(s), 63 retiree(s), 0 modifiee(s).

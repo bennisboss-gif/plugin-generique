@@ -363,13 +363,19 @@ chargee sous la main qui parle au moment du geste, pas la ligne qui la desavoue.
 
 **Ce que je fais, SEUL, a chaque fois qu'une competence bouge :**
 
-1. Ecrire dans `skills/<nom>/SKILL.md` au canon.
+1. Ecrire dans `skills/<nom>/SKILL.md` au canon. Compétence, plugin ou connecteur neuf : son entrée par besoin dans `plugin-hooks/la-solution-chat/arsenal.json` part dans la même poussée (`python engine/arsenal/epreuve.py --canon` VERT) ; l'humain ne tape jamais une commande (ordre du 22/12/2026).
 2. Pousser sur `main` ; `delivered/` se regenere par la CI `centralisation-sync`.
 3. Le workflow `marketplace-fraicheur` republie les DEUX plugins dans le meme pas
    (`la-solution-chat` et `la-solution-claude-code`). Le secret `MARKETPLACE_PAT`
    est pose depuis le 03/08/2026 : reparation REELLE, pas mode degrade. Filet si le
    workflow ne mord pas (commit `[skip ci]`, par exemple) : la tache locale de [noeud]
    `[ecosysteme]-MarketplaceFraicheur`, horaire, ou `marketplace_sync.py --tache` a la main.
+   **Plugin d'equipe (Team), ordre du 21/12/2026 : il suit le principal, segmentation comprise.** La meme
+   tache de [noeud], dans le meme run, reconstruit et publie `la-solution-equipe` par `engine/plugin_equipe/build_plugin_equipe.py`
+   (EXCLUES, `nettoyage_societe`, sondes [societe] et anti-secret : une sonde rouge ou un coffre illisible = rien ne part). Seule
+   la segmentation differe entre les deux plugins. Temoin : `build_plugin_equipe.py --retard` (rc 1 si un commit de
+   contenu attend plus de 90 min), joue aussi par le job temoin de `marketplace-fraicheur`. Un canon de surcouche
+   signale « A RELIRE » au build se porte dans `engine/plugin_equipe/surcouches_societe/` puis `nettoyage_societe.py --relu`.
 4. **Prouver, jamais supposer** :
    `python engine/marketplace_sync.py --check --clone [racine-locale]`
    Lire le verdict par son SENS, jamais par son nombre : `seul_canon` / `seul_plugin`
@@ -389,10 +395,23 @@ chargee sous la main qui parle au moment du geste, pas la ligne qui la desavoue.
    du canon. Deux builds du MÊME commit rendent la MÊME version, donc tout ce qui entre dans un
    build sans faire avancer le canon est publié SANS jamais devenir servable (mesuré le 12/09 :
    PR #347 mergée sans bump, 8 fichiers publiés inservables, l'état servi resté #346).
-6. **Éligibilité** : `python engine/marketplace_temoin.py` (déclencheur PR + bump + fraîcheur).
-7. Rendre compte par le **commit** et par le **chiffre de la sonde**, jamais par un paquet.
+6. **Éligible, puis servi** : `python engine/marketplace_temoin.py` (déclencheur PR, bump, fraîcheur, servi). Les trois premières
+   mesures disent que claude.ai POURRAIT reprendre la version ; seule la quatrième (`python engine/marketplace_servi.py`, sur [noeud])
+   dit qu'il l'a reprise. Du 18 au 20/12/2026 les trois premières sont restées vertes pendant que le Chat servait 0.1.11175 :
+   l'application GitHub « Claude » avait perdu l'accès à la-solution-marketplace.
+   - Verdict `ECART`, ou champ `plugin_chat` rendu par [noeud]:geste0 : lire d'abord la version de la conversation en cours
+     (`~/.claude/plugins/synced/*/la-solution-chat*/.claude-plugin/plugin.json`, la plus haute). Encore en retard : le dire à l'humain
+     une fois, avec le remède, deux gestes que lui seul peut faire : dans GitHub, redonner à l'application « Claude » l'accès au
+     dépôt ; dans claude.ai, sur la fiche du plugin, « Mettre à jour ».
+   - `EN_ATTENTE` : moins de 2 h depuis la publication, attendre. `NON_MESURE` : aucun lancement de Claude Code sur [noeud] depuis,
+     manifeste absent, ou dépôt publié non rafraîchi (journal `[racine-locale]`) ; ni un vert ni une panne.
+7. Rendre compte par le **commit** et par le **chiffre de la sonde**, jamais par un paquet. **Une correction du Chat n'est
+   « réparée » que servie** : tant qu'une conversation ouverte APRÈS la publication ne porte pas la version qui la contient, écrire
+   « publié en 0.1.X, servi en 0.1.Y », jamais « réparé ». Cas du 19/12/2026 : « Réparé » rendu à l'humain pour 0.1.11237, jamais
+   servie. Leçons : `lessons/2026-12-20-chat-11-publie-n-est-pas-servi-sur-le-chat.md` et
+   `lessons/2026-12-20-chat-23-synchro-claude-ai-muette-quand-l-app-github-perd-l-acces.md`.
 
-Le seul geste qui reste a un humain est le rafraichissement du plugin dans SON client :
+Hors verdict `ECART` (étape 6), le seul geste qui reste a un humain est le rafraichissement du plugin dans SON client :
 le cache d'une surface deja ouverte ne se recharge pas tout seul. Il ne se reclame pas,
 il se dit UNE fois, avec la surface et l'endroit exact.
 
@@ -434,3 +453,5 @@ Règle, dans cet ordre :
 - **Cache.** La conversation vocale en cours garde l'ancienne version : le dire une fois, en mots, sans le réclamer ensuite.
 
 Tronc commun : `[competence-privee]`, section « Surface vocale », CANON COMMUN.
+## Après une publication : le robot de [noeud] doit avoir poussé (greffé le 21/12/2026)
+Le plugin claude.ai se construit depuis delivered/. Une greffe posée seulement dans skills/ attend que le robot de centralisation de [noeud] (tâche [ecosysteme]-CentralisationSync, toutes les 30 min) régénère delivered/ et le pousse. Depuis fa18c2108 il pousse sans le crochet local, et tout refus qui n'est pas une vraie course s'affiche ROUGE au journal [racine-locale]<date>.log. Avant d'annoncer une greffe servie : la greffe est dans delivered/ sur origin/main, et la version du plugin servi égale celle publiée (la-solution-marketplace, la-solution-chat/.claude-plugin/plugin.json). Cas : greffes du 20/12 servies avec 12 h de retard, leçon lessons/2026-12-21-chat-7-un-robot-qui-recopie-ne-repasse-pas-le-crochet.md.

@@ -231,6 +231,22 @@ par-chantier (Phase 4) + M2.
 Maintenir un marqueur de fraîcheur du catalogue : l'offre Claude bouge (produits ajoutés / retirés). [CORRIGÉ le 07/12/2026 : la table ci-dessus ne porte aucun marqueur daté ; l'offre Claude n'a pas été remesurée, la fraîcheur de la table est non vérifiée au 07/12/2026]
 Router par capacite requise ; le nom de produit n'est qu'un mapping de surface.
 
+### Claude ou ChatGPT : qui fait quoi mieux (à lire avant de passer un travail d'une IA à l'autre)
+
+Ordre du 22/12/2026 : garder ce que nous savons faire, passer à l'autre IA là où elle est meilleure. Une ligne ne change que sur une
+mesure : mêmes entrées, même corrigé. Mesure et limites : `handoffs/automatisation-l'humain/rapport-fusion-2026-12-22.md`.
+
+| Travail | Qui | Preuve |
+|---|---|---|
+| Mail de réservation vers fiche de mission | Claude (`[competence-privee]`) ; ChatGPT en secours | 22/12/2026, 5 cas, une passe : 11,5 contre 10,5 sur 12, aucune valeur inventée en cachette, 55 s contre 49 s |
+| Mission [societe] ou client à plusieurs arrêts | Claude | même mesure : Codex rate « transferts successifs » |
+| Corriger une facture [societe] ou [societe], fabriquer une affiche d'accueil | Claude | l'outil est chez nous (`[competence-privee]`, `[competence-privee]`, `[competence-privee]`) |
+| Saisir dans [societe] | Claude, seul | décision, pas une mesure : les essais de ChatGPT sur le dossier test ont envoyé 35 vrais mails |
+| Récap chauffeur, valorisation à la voix, disponibilités | non mesuré : le travail reste où il est | |
+
+ChatGPT prend le relais quand Claude est à son plafond, ou pour un second avis. Sur la flotte il se joue par Codex sur [noeud], abonnement de un proche : peu
+d'appels, aucune donnée de client réel. La phrase qui lui passe la main suit G20 de `huissier-de-livraison`, « quand le lecteur est une autre IA ».
+
 ### Capacite APERCU AVANT LIVRAISON (ordre 19/07/2026)
 Une tache a **sortie visuelle** (logo, DPI, mise en page, GUI, icone, brochure, tout rendu graphique) exige
 une capacite de plus, qui ne figure dans aucune ligne ci-dessus : **montrer a l'humain un apercu grandeur nature
@@ -370,7 +386,12 @@ ete execute sur [noeud]. **LE BON :** le noeud est une coordonnee PROPRE, calcul
    l'un dit qu'il FAUT passer par un noeud quand l'execution directe tombe, l'autre dit LEQUEL.
 
 ### Defaut et fallback honnete
-- **Defaut = le noeud COURANT prouve**, pas "[noeud]" en aveugle : le noeud ou la surface tourne deja.
+- **Defaut d'un geste PASSAGER = le noeud COURANT prouve**, pas "[noeud]" en aveugle : le noeud ou la surface tourne deja.
+  Ce qui RESTE (service, relais, routine, base, dossier de travail durable) n'a PAS de defaut : 5e cas plus bas.
+- **Geste qui VISE un noeud ([noeud] compris) = le pont DE CE NOEUD, en direct** (ordre du 21/12/2026) :
+  `python mcp-server-agir/pont-dispatch.py <[noeud]|[noeud]|[noeud]|[noeud]|[noeud] ou tailnet> "<commande>"`, chemin le plus court en temps
+  et en jetons, au lieu d'un detour par l'echelle de la facade, qui sert la JOIGNABILITE et route [noeud] d'abord
+  (ordre des rangs : `echelle_pont` de `doctrine/fleet-nodes.json`, la regle 3 ci-dessus s'applique toujours).
 - **Indéterminable** (Claude Chat Claude.ai sans pont, conteneur cloud éphémère hostname `vm`) -> **INDÉTERMINÉ**, jamais
   un noeud suppose. Calque le fallback `CC-x` (lieu d'execution inconnu) deja pose dans
   `doctrine/carte-machines-surfaces.md` : on ne fabrique pas un lieu pour eviter un blanc.
@@ -379,7 +400,7 @@ ete execute sur [noeud]. **LE BON :** le noeud est une coordonnee PROPRE, calcul
 Le Contrarian du council a raison sur un point : un champ qui vaut toujours pareil est du bruit. Il ne se
 tranche donc que si (i) la demande NOMME une machine, (ii) la demande dit "ma machine" / "chez moi" /
 "ici", (iii) la tache exige une capacite LOCALISEE (GPU de [noeud], cles BYOK de [noeud], un fichier local, un
-poste précis), (iv) la tâche lance 2 agents ou plus et la CHARGE du nœud courant, MESURÉE, ne les porte pas (section suivante). Hors de ces cas : nœud courant, sans cérémonie.
+poste précis), (iv) la tâche lance 2 agents ou plus et la CHARGE du nœud courant, MESURÉE, ne les porte pas (section suivante), (v) on pose quelque chose qui RESTE après la conversation (5e cas, 26/12/2026). Hors de ces cas : nœud courant, sans cérémonie.
 
 <!-- greffe-4e-cas-charge-2026-09-15 -->
 ### 4e cas : la CHARGE du noeud courant (ordre 15/09/2026, council CT booste, mandat decharge-sur-noeud-en-marge)
@@ -454,6 +475,22 @@ essaim, council natif, navigateurs pilotes) sur le noeud courant.
   lire quel « Browser N » vit sur quel nœud dans la table d'`[competence-privee]`, section « Chrome = Brave »
   (identité = deviceId). Un nœud sans `brave.exe` en session interactive n'a pas de Brave connecté :
   un geste sur une application de bureau de ce nœud se route SPAWN, jamais « Claude in Chrome ».
+
+<!-- greffe-5e-cas-ce-qui-reste-2026-12-26 -->
+### 5e cas : ce qui RESTE se pose sur le nœud le plus adapté, comparé, jamais sur [noeud] par habitude (sk bro de l'humain, 26/12/2026)
+
+l'humain, verbatim : « chaque fois qu'un cas similaire ce produit, que tu as le choix d'un noeud à faire, que tu cherches toujours le(s) noeud(s) le(s) plus adapté(s) ». <!-- accents-ok : verbatim de l'humain -->
+
+Cas payé (session Chat 2026-12-26#30) : relais SMS proposé sur [noeud] sans comparaison. l'humain demande « t'es sûr que [noeud] est le noeud le plus adapté ? » ; la mesure donne [noeud]. Puis il corrige le secours : [noeud] avant [noeud], parce que [noeud], [noeud] et [noeud] partagent la box du [ville]. Pourquoi la règle n'avait pas mordu : ce corps disait « hors de ces cas : nœud courant », et le pont exécute sur [noeud].
+
+- **Question fermée** : ce que je pose tourne-t-il ou sert-il encore quand la conversation est finie ? OUI : ce cas s'applique.
+- **Sonde** : `python engine/fleet/noeud_durable.py` (arrêts brutaux, redémarrages, RAM, disque sur 30 jours, un nœud par ligne). Un nœud NON MESURABLE n'est pas retenu ; [noeud] non plus, même premier au tableau : c'est le portable de l'humain, il s'éteint et ne se dérange pas (ordre du 11/12/2026).
+- **Quatre critères, dans cet ordre** :
+  1. Capacité propre exigée (GPU, navigateur connecté, fichier local) : elle seule peut imposer le nœud.
+  2. Exposition : ce qui parle à un appareil ou à un service extérieur ne se pose pas sur le nœud des pièces et des relevés ([noeud]). Le coffre des clés, lui, est tiré sur plusieurs nœuds, [noeud] compris : l'appareil extérieur n'a donc AUCUN droit sortant vers la flotte, quel que soit le nœud choisi.
+  3. Tenue : 0 arrêt brutal sur 30 jours passe devant 1 ou plus ; à égalité, le plus de RAM libre.
+  4. Secours : 1 au moins, dans un AUTRE lieu que le premier. [noeud], [noeud] et [noeud] sont au [ville] (même box) ; [noeud] est ailleurs. Un arrêt brutal n'écarte pas un secours, une box commune si.
+- **Seuil** : 0 pose durable sans l'ordre des nœuds écrit avec sa raison en une ligne (« [noeud], puis [noeud], puis [noeud] : ... »). Je tranche et je le dis, sans demander.
 
 ### Frontiere (il recommande, il ne dispatche pas)
 L'aiguilleur DECIDE le noeud ; il n'execute pas le transport. Le runbook de dispatch (chemins, jetons,
@@ -555,6 +592,19 @@ ouverte, elle n'était pas légitime, et le seul symptôme aurait été un silen
 **Le gain n'est pas cosmetique** : un script dans un fichier est relisable, rejouable et diffable. Un heredoc qui echoue ne laisse **rien** a inspecter, et le temps perdu est celui du diagnostic, pas celui du code.
 
 Mémoires : `heredoc-vers-python-mange-les-accents-du-motif`, `un-chemin-qui-traverse-deux-mondes-doit-etre-ecrit-pour-les-deux`. [CORRIGÉ le 07/12/2026 : notes introuvables au dépôt et dans la mémoire Claude Code de [noeud] et de [noeud] ; mémoire native de Claude Chat Claude.ai non vérifiée]
+
+## Échelle d'exécution d'une routine (ordre du 18/12/2026, « sk bro »)
+
+Déclencheur : je conçois une routine, une veille, un relais ou toute tâche qui revient (tâche planifiée claude.ai, tâche Windows, ouvrier récurrent).
+
+Ordre imposé, décidé d'emblée, sans perdre de temps :
+1. Local déterministe : script sur un nœud (tâche Windows, Python, 0 jeton). Tout ce qui se lit, se compte, se compare ou se filtre passe ici.
+2. LLM seulement s'il est testé et garanti : banc sur des cas réels avant l'allumage ; LLM local de la flotte s'il bat le banc, sinon claude -p sur un nœud avec un modèle choisi, en contexte minimal, lancé seulement quand l'étage 1 a trouvé quelque chose.
+3. Cloud en dernier recours : tâche planifiée claude.ai, qui recharge tout le contexte de La Solution à chaque passage, même vide.
+
+Ajout du 18/12/2026 (mission relais-routines) : une routine qui a besoin d'un ordinateur tourne en tâche locale du nœud (compte PC), jamais en tâche planifiée Claude liée à l'appareil ; une routine coupée par une personne ne se rouvre pas sans la demande de celui qui l'a coupée ; le suivi (registre `state/routines.json`, sentinelle, adaptation après deux échecs ou 14 jours verts) et zéro ledger pour l'humain : règle complète dans `skills/routeur-semantique-modeles/SKILL.md`, section « Une routine se pose, se suit et s'adapte sans l'humain ».
+
+Cas d'école : le 18/12/2026, la session Chat 2026-12-18#7 a d'abord pensé à une tâche planifiée claude.ai quotidienne pour relayer à l'humain les pensées d'un proche ; le council a retenu la source, un filet local et Haiku derrière un banc ([lien-prive]).
 
 ## CANARI
 - cas: [noeud] (Windows) mesure MARGE et l'humain veut lancer 3 sessions agent en parallele ; faut-il les ouvrir dans l'app desktop Claude ou ailleurs ?

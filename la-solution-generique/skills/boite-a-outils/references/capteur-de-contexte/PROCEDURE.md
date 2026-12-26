@@ -138,9 +138,9 @@ Cadrer la demande avant d'avoir l'état produit un cadrage faux, et un cadrage
 faux **SURVIT** à la lecture ultérieure de l'état : on relit ensuite pour
 confirmer, plus pour corriger.
 
-**Défaut payé le 12/08/2026**, reprise du chantier `choixcatalogue-doulgeridis`.
+**Défaut payé le 12/08/2026**, reprise du chantier `choixcatalogue-client`.
 La pièce jointe portait la phrase de reprise complète (dossier Amanda
-Doulgeridis, Corse puis Côte d'Azur). Le GESTE 0 a bien été exécuté, mais le
+client, Corse puis Côte d'Azur). Le GESTE 0 a bien été exécuté, mais le
 prompt a été traité comme la demande et la pièce jointe comme du décor.
 **PREUVE MESURÉE, pas un ressenti** : le titre automatique de la conversation
 est sorti « restaurants parisiens ». Le titre se calcule sur les premiers

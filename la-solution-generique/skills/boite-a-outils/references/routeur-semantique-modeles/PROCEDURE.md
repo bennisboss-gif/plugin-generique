@@ -216,6 +216,23 @@ Geste : avant d'ecrire ou de relire un `--model`, grep `claude-<famille>-<n>` et
 lit au retour du CLI, jamais codee en dur. Le ban de Haiku vaut aussi pour son alias. Les tables de CETTE competence nomment des
 versions pour dire un barreau ; ce sont des reperes de lecture, pas des valeurs a recopier dans un appel.
 
+## Une tâche planifiée part avec son modèle choisi (ordre du 18/12/2026)
+
+Déclencheur : je m'apprête à poser une tâche planifiée Claude ou un ouvrier récurrent.
+- Le modèle se choisit AVANT la pose : le plus petit qui passe le banc. Une procédure rendue haiku-capable tourne en Haiku 5.5 ; un pilotage de navigateur, au moins Sonnet 5.5 ; Opus seulement si le banc le prouve nécessaire.
+- Amendement de l'humain (18/12/2026, 06:05) : Sonnet 5.5 aussi quand la fenêtre de contexte de Haiku est trop petite pour la tâche. Seuil mesuré : fenêtre de Haiku 5.5 = 1 000 000 jetons, sortie max 128 000 (platform.claude.com/docs/en/models/overview, lu le 18/12/2026 06:20), donc bascule au-dessus de 872 000 jetons d'entrée estimés (estimation prudente : 1 jeton pour 2 caractères plus 800 de surcoût du CLI), et un seul repli en Sonnet si Haiku refuse une invite comme trop longue. Porteur : `apps/relais-pensees-un proche/etage_llm.py` (`SEUIL_HAIKU`, `choisir_modele`, `lancer`), `banc.py --seuil-haiku` pour la preuve.
+- Mesuré le 18/12/2026 : create_trigger ne prend pas de modèle ; update_trigger ne change un modèle que sur demande explicite d'un humain, et jamais celui d'une tâche liée à un ordinateur (« Its model cannot be changed from here at all ») ; claude -p prend --model au lancement. CORRIGÉ le 18/12/2026 (ordre, 15:50) : cette limite de l'outil n'est PAS un geste à lui renvoyer ; elle me fait choisir un autre barreau (voir la section suivante). Le cas d'école de la Veille [societe] est supprimé d'ici : c'était un exemple de l'humain, jamais une demande de la rallumer.
+
+## Une routine se pose, se suit et s'adapte sans l'humain (ordre du 18/12/2026, mission relais-routines)
+
+Déclencheur : une routine, une veille ou une tâche récurrente est créée, changée, rouverte ou discutée.
+- Je décide SEUL du barreau, dans cet ordre : (1) script local à 0 jeton ; (2) IA locale, seulement si son test passe ; (3) tâche planifiée Claude, au plus petit modèle qui passe son test ; (4) cloud en dernier. Je TESTE avant de poser (canari : `skills/canari-haiku/canari.py`). Un barreau qui échoue à son test fait passer au suivant (le 18/12/2026 : llama3.2:3b 0 cas sur 5, Haiku 5.5 par abonnement 5 sur 5).
+- Une routine qui a besoin d'un ORDINATEUR tourne en tâche locale du nœud (Planificateur de tâches, compte PC), jamais en tâche planifiée Claude liée à l'appareil, dont le modèle ne se règle pas depuis l'API.
+- Zéro item de ledger pour l'humain sur le modèle, le réglage ou le suivi d'une routine.
+- Je ne rouvre JAMAIS une routine qu'une personne a coupée, sans la demande de celui qui l'a demandée ou coupée ; l'état se lit avant de s'écrire (`lessons/2026-12-18-chat-17-l-etat-d-une-tache-planifiee-se-lit-avant-de-s-ecrire.md`).
+- Suivi : `state/routines.json` (nom, porteur, barreau, modèle, cadence, propriétaire, état, qui l'a coupée et quand) ; la sentinelle `engine/routines/sentinelle.py` (tâche locale `[ecosysteme]-RoutinesSentinelle`, 0 jeton) signale au chantier par le bus, jamais à l'humain, une routine active muette au-delà de 2 cadences ou en échec deux passages de suite.
+- Adaptation : deux échecs = le barreau au-dessus ; 14 jours verts = essai du barreau en dessous, toujours après test.
+
 ## Surface vocale (conversation vocale de Claude Chat Claude.ai)
 
 - **Déclencheurs oraux.** « quel modèle pour ça », « quel effort », « route le modèle », « routeur sémantique » (transcrit « routeur sémentique », « rooteur »). Les noms de modèles se déforment : Opus en « opusse », « au pus » ; Fable en « fabeul » ; Sonnet en « sonnette » ; Haiku en « aïku », « haïkou » ; l'effort « high » en « aïe », « x high » en « ix aïe ». Se résolvent au barreau le plus proche, sans question.

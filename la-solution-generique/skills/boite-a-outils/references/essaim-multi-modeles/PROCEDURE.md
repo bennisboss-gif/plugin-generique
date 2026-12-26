@@ -261,7 +261,7 @@ Maison du principe : doctrine/local-first.md (gachette per-tour G11).
 
 ## Un modèle raisonnant est INAPTE au rôle de juge sans recalage (gravé le 12/08/2026)
 
-_Mesuré le 12/08/2026 sur l'essaim de jugement du chantier `choixcatalogue-doulgeridis`, tour 1,
+_Mesuré le 12/08/2026 sur l'essaim de jugement du chantier `choixcatalogue-client`, tour 1,
 substrat local Ollama. Complète « Selection des modeles » sans la redire : ce n'est pas un critère
 de QUALITÉ du modèle, c'est un critère d'APTITUDE AU RÔLE._
 

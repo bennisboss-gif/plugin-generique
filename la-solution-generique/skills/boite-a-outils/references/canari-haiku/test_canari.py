@@ -32,7 +32,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from canari import PLACEBO, Erreur, mesurer, parser_canari, verdict  # noqa: E402
+from canari import PLACEBO, Erreur, Routeur, mesurer, parser_canari, verdict  # noqa: E402
 
 ICI = Path(__file__).resolve().parent
 FAIBLES = ["faible-a", "faible-b"]
@@ -93,6 +93,16 @@ def _mesure(fixture: str, table: dict[str, list], **kw) -> dict:
 
 
 # --- PARTIE A : la logique de verdict, sans aucun modele ---------------------------------------
+
+def test_un_modele_claude_va_au_cli_et_un_modele_local_a_ollama():
+    class Fa:
+        def __init__(self, n): self.n, self.vus = n, []
+        def interroger(self, modele, invite, graine): self.vus.append(modele); return self.n
+    o, c = Fa("ollama"), Fa("cli")
+    r = Routeur(o, c)
+    assert r.interroger("claude-haiku-5-5", "x", 0) == "cli" and r.interroger("qwen2.5:14b", "x", 0) == "ollama"
+    assert c.vus == ["claude-haiku-5-5"] and o.vus == ["qwen2.5:14b"]
+
 
 def test_le_bloc_canari_est_lu_dans_le_protocole_pas_dans_le_banc():
     """Le critere est IMPORTE. Si ce test casse parce qu'on a change un temoin, c'est le banc qui

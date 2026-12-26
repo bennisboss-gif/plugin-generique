@@ -57,3 +57,7 @@ Commit `relecture` :
 ```text
 ## Surface vocale (conversation vocale Claude.ai)
 ```
+
+## 22/12/2026 (ouvrier fusion-un proche)
+
+Ajout sans ligne retirée : table « Claude ou ChatGPT : qui fait quoi mieux ».

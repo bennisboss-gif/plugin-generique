@@ -1,13 +1,13 @@
 {
- "canon_commit": "f10c9504",
- "competences": 67,
- "contenu_sha256": "d4bf7adc79ccae5146b8d84a74a32e839fa6607c2c285a6eb77a5173bf1d71ee",
- "date": "15/12/2026",
+ "canon_commit": "d34a4622",
+ "competences": 68,
+ "contenu_sha256": "3e8cd8844d9b2cbf9f7d6613763352daa6829675a0bb6f42dff7f24664718041",
+ "date": "26/12/2026",
  "empreintes": {
   "_modeles-mcp": "2f3bf8b68cc727718fc39305b9047028dd3b2866479a57af1c5d1ce6175c33d6",
-  "boite-a-outils": "c5427fc0ef954279e871ce48612ff2406e0b76bce4016553ee5272551d246673",
+  "boite-a-outils": "aa6d573400d0989b864520a53cfdfbc33d109f05253ceda8be7ad7730d17f5de",
   "reponse-nette": "d593d8c93feea16d4568d51917e062c526d2632cca1b60b18619e867f917507d"
  },
  "recentre": true,
- "version": "2026.1215.0"
+ "version": "2026.1226.0"
 }

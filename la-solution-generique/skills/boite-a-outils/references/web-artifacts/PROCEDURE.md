@@ -16,6 +16,8 @@ description: >-
 
 # Fabrique d'artefacts web
 
+> **Frontière (22/12/2026).** Un site public de plusieurs pages, une refonte d'allure ou un choix de langue : `[competence-privee]`, qui porte les composants déjà faits et le contrôle avant de montrer. Ici : un seul fichier à ouvrir.
+
 ## Note de fondation
 Greffe B6 (ordre 2026-06-27 : « go, on aura prochainement besoin »). Capacité de produire des **artefacts web interactifs** livrables : tableaux de bord, mini-applications, landings, et **thèmes/palettes générés de zéro**. Reprend la mécanique de trois skills Anthropic (web-artifacts-builder, theme-factory, canvas-design) et l'implémente sous **notre** standard, branchée sur l'existant sans le casser. Ne fabrique pas le contenu métier ; elle impose la **forme**, le **pipeline** et la **garde de qualité**.
 
@@ -165,6 +167,18 @@ S'applique quand l'artefact est une page ou une interface NEUVE, hors marque [so
 3. Avant la mise en ligne d'une interface interactive : jouer la section 9 (revue d'interface).
 
 Sonde : `grep -n '^## ' references/design.md` dans le dossier de `[competence-privee]`.
+
+<!-- greffe-python-sql-page-claude-ai-2026-12-23 -->
+## Python ou SQL dans une page claude.ai (23/12/2026)
+
+claude.ai refuse `fetch` vers un autre site. Une bibliothèque qui va chercher un .wasm, un .zip ou un .json s'y bloque, souvent sans message : Pyodide est resté sur « Je charge Python » plus d'une minute, alors qu'il marchait sur un serveur local.
+
+1. Question fermée avant de choisir : la bibliothèque tient-elle entière dans des fichiers .js ? Non : en prendre une autre.
+2. Python : Brython (`brython.min.js` et `brython_stdlib.js`). SQL : sql.js, fichier `sql-wasm-inline.js`. Les deux par `importScripts` depuis `cdn.jsdelivr.net/npm/`, version exacte, dans un Worker fait d'un blob : une boucle sans fin se coupe par `terminate()` sans figer la page.
+3. Le chargement porte une limite de temps et un message en clair.
+4. Avant de livrer, ouvrir la page sur claude.ai dans le Brave de [noeud] et y lancer un calcul. Un serveur local n'applique pas les règles de claude.ai.
+
+Modèle qui tourne : `[racine-locale]` sur [noeud], bloc « Python et SQL ». Leçon : `lessons/2026-12-23-chat-39-pyodide-se-bloque-sans-rien-dire-dans-une-page-claude-ai.md`.
 
 ## Surface vocale (conversation vocale de Claude Chat Claude.ai)
 

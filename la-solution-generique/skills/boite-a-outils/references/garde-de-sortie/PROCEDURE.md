@@ -72,12 +72,14 @@ qui la rend robuste aux cas qu'on n'a pas encore vus.
 
     python engine/garde_de_sortie.py --veto [--reponse f] [--livrable f] [--original f] [--interlocuteur f] [--signataire nom] [--ledger-ouvert] [--faits f] [--chantier C] [--messages f]
 
-`f` = un fichier ou `-` (entrée standard). Code 0 = veto LEVÉ, le brouillon peut sortir ; code 2 = veto TOMBÉ, le brouillon NE SORT PAS, il se répare. Sur Claude Code : appel direct dans le terminal, depuis le dépôt ou le worktree. Sur Chat claude.ai (aucun hook) : par le pont AGIR, `write_file` du brouillon puis `run_powershell` de `python <dépôt>\engine\garde_de_sortie.py --veto --livrable <fichier> ...`. Banc : `engine/banc_garde_de_sortie_veto.py` (29 sur 29 verts le 23/09/2026, deux polarités, code 2 quand le veto tombe, code 0 quand il se lève).
+`f` = un fichier ou `-` (entrée standard). Code 0 = veto LEVÉ, le brouillon peut sortir ; code 2 = veto TOMBÉ, le brouillon NE SORT PAS, il se répare. Sur Claude Code : appel direct dans le terminal, depuis le dépôt ou le worktree. Sur Chat claude.ai (aucun hook) : par le pont AGIR, `write_file` du brouillon puis `run_powershell` de la forme prouvée ci-dessous (interpréteur par son chemin, jamais `python` nu). Banc : `engine/banc_garde_de_sortie_veto.py` (29 sur 29 verts le 23/09/2026, deux polarités, code 2 quand le veto tombe, code 0 quand il se lève).
 
 Quel drapeau pour quelle situation (relire le texte d'autrui, répondre à un interlocuteur externe, signature de l'expéditeur lui-même) : annexe `veto-protocole.md`, qui porte son bloc CANARI pour mesurer qu'un petit modèle choisit juste.
 **Forme d'appel PROUVÉE par le pont AGIR (mesure du 23/09/2026 sur [noeud]) :** sous le pont, `python` n'est PAS dans le PATH (CommandNotFound, et `$LASTEXITCODE` affiche alors un faux rc=0, donc un veto jamais joué qui se lit « levé »). Chemin absolu de l'interpréteur obligatoire, et garde hostname en tête, exigée par le hook garde-hostname-pont. Verbatim, après le `write_file` du brouillon :
 
-    if((hostname) -ne '[noeud]'){ exit 9 }; & '[profil-utilisateur]' '[racine-locale]' --veto --reponse <fichier ecrit par write_file>
+    if((hostname) -ne '[noeud]'){ exit 9 }; $py=@('[profil-utilisateur]','[profil-utilisateur]')|?{Test-Path $_}|select -First 1; & $py '[racine-locale]' --veto --reponse <fichier ecrit par write_file>
+
+Sur [noeud], même ligne avec '[noeud]' dans la garde : la liste de $py couvre [noeud] (pythoncore-3.14-64) et [noeud] (Python312). Rejouée par le pont de [noeud] le 17/12/2026 : VETO=LEVE, rc 0.
 
 Sur un brouillon à cadratin, cette forme rend VETO=TOMBE et rc=2 (mesuré).
 
@@ -141,7 +143,7 @@ chantier `parite-porteurs-chat` : elle liait la flèche au mot « fin » de l'hu
    l'obtient en UNE commande par le pont (`run_powershell`), APRÈS avoir poussé ses leçons sur `origin/main` :
 
    ```text
-   python [racine-locale] --session <id de session> --pourcent <X> --lecon lessons/<a>.md --lecon lessons/<b>.md --skill-check enrichie:<compétence>
+   if((hostname) -ne '[noeud]'){ exit 9 }; $py=@('[profil-utilisateur]','[profil-utilisateur]')|?{Test-Path $_}|select -First 1; & $py [racine-locale] --session <id de session> --pourcent <X> --lecon lessons/<a>.md --lecon lessons/<b>.md --skill-check enrichie:<compétence>
    ```
 
    Zéro leçon : `--skill-check aucune:<raison>`, sans `--lecon`. L'organe refuse (code 2) toute leçon absente de
@@ -606,7 +608,7 @@ Les dix règles restent écrites à un seul endroit, `topo-en-clair` § « La fo
 1. La première ligne après la durée est-elle une ACTION faisable tout de suite ou, si rien n'attend la personne, ce qui vient de changer pour elle ? Non : la remonter, le contexte passe après.
 2. En ne lisant que cette première ligne et la dernière avant le LEDGER et la JAUGE, la personne sait-elle quoi faire ensuite et ce qui vient de se passer ? Non : réécrire.
 
-Trois comptages, sans jugement : au plus 5 éléments visibles par groupe (le reste attend son tour) ; plusieurs gestes = liste numérotée, un geste borné par ligne ; une durée s'écrit en unités (« environ 15 minutes »).
+Trois comptages, sans jugement : au plus 5 éléments visibles par groupe (le reste attend son tour ; exception du 19/12/2026 : les sièges d'un council, 5 ou 10, se montrent tous, une ligne chacun, `llm-council` « Rendu ») ; plusieurs gestes = liste numérotée, un geste borné par ligne ; une durée s'écrit en unités (« environ 15 minutes »).
 
 Composition avec les organes, inchangés : DURÉE en ligne 1, puis la forme, puis LEDGER s'il y a un item, puis JAUGE. Le récapitulatif C12 reste dû au-dessus de son seuil ; sous la forme, chacune de ses deux faces tient en 5 lignes au plus, et la prochaine action unique se place juste après lui. Le calibrage par profil reste maître du registre (un proche et un proche : encore plus court, zéro terme technique). Deux dérogations de la forme d'origine valent partout : avant une action destructrice, on confirme ; devant une vraie ambiguïté, une seule question.
 

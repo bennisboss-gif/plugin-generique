@@ -17,7 +17,7 @@ Quand un message s'appuie sur du contexte d'avant qui n'est PAS sous la main («
 
 **Ordre des sources (ordre du 10/08/2026 : La Solution d'abord, TOUJOURS ; la plateforme en tout dernier recours).** On s'arrête dès qu'un étage rend le référent en VERBATIM, daté, sans rien de plus frais connu (bus, tour plus récent). Ce que le tour 1 du régime a déjà lu (`lire_bus`, `dernier_handoff`, `dernier_forward`, cf. `regime-projet`) se RÉUTILISE, on ne le rappelle pas. Chantier nommé : commencer à l'étage 1.
 0. *Chantier non nommé (« vérifie » seul) : le dernier échange archivé porte-t-il le référent ?* `dernier_forward` avec `surface='chat'` depuis Claude Chat, `'all'` sinon (`n` = 1, puis 2 quand la queue du premier ne porte pas le référent, jamais 5, cf. `regime-projet` ; valeurs lues au schéma de l'outil le 07/12/2026, en cas d'écart le schéma gagne). Le rendu ne vaut que si la session rendue n'est ni la mienne ni celle d'un ouvrier, appartient à la même personne et porte un tour qui répond au signal reçu. Oui : agir, sous la réserve de l'étage 3 sur la queue d'un fil Chat. Non, ou outil absent : étage 1 (sur un poste qui a le dépôt, par `reprise.sh`).
-1. *Le chantier est-il nommé, ou reconnu à l'étage 0 ?* Oui : `dernier_handoff(chantier)` (sur un poste qui a le dépôt : le fichier que pointe le champ `latest` de `handoffs/<chantier>/_LATEST.json`, ou `bash doctrine/reprise.sh <chantier>`, qui rend handoff, sessions et signaux en un appel), puis `lire_bus` avec `minutes` = âge du handoff (plafond 1440 ; au-delà, étage 2) pour ce qui lui est postérieur. Nom de chantier approximatif (l'appel rend vide) : le résoudre par le bus ou par l'étage 2. Un handoff ne fait autorité que CONFIRMÉ à jour : ce contrôle porte sur sa DATE seule, jamais sur un ré-audit de son contenu (REPRISE EXPRESS : handoff à jour = confiance entière) ; périmé, il est dominé par plus frais que lui. Non : étage 2.
+1. *Le chantier est-il nommé, ou reconnu à l'étage 0 ?* Oui : `dernier_handoff(chantier)` (sur un poste qui a le dépôt : le fichier que pointe le champ `latest` de `handoffs/<chantier>/_LATEST.json`, ou `bash doctrine/reprise.sh <chantier>`, qui rend handoff, sessions et signaux en un appel), puis `lire_bus` avec `minutes` = âge du handoff (plafond 1440 ; au-delà, étage 2) pour ce qui lui est postérieur. Nom de chantier approximatif (l'appel rend vide) : le résoudre par le bus ou par l'étage 2. Le handoff rendu ne porte pas la session que nomme la phrase de reprise : il est d'AVANT la bascule, relire sur origin/main (section « Le handoff rendu juste après une bascule »). Un handoff ne fait autorité que CONFIRMÉ à jour : ce contrôle porte sur sa DATE seule, jamais sur un ré-audit de son contenu (REPRISE EXPRESS : handoff à jour = confiance entière) ; périmé, il est dominé par plus frais que lui. Non : étage 2.
 2. *Ai-je un mot du SUJET ?* Oui : `chercher_archive` (`requete`, `scope='all'`), puis `lire_transcript` sur la `key` du meilleur résultat (sur un poste qui a le dépôt : `python work/archive-conversationnelle/search.py "<mots du sujet>" --scope all`). Une recherche qui ne se déclare pas exhaustive n'a pas conclu : relance profonde AVANT l'étage 3 (pièges : `rappel-archive`, « Garde inter-espaces »). Transcript d'un fil Chat : même réserve de l'étage 3 sur sa queue. Non : étage 3.
 3. *Rien aux étages 0 à 2 ?* Alors seulement `recent_chats` puis `conversation_search`, selon la liste ci-dessous. Leur rendu est un INDICE (dans un Projet, ils sont bornés au Projet en silence) : un vide n'y prouve aucune absence. *Cas de la queue d'un fil Chat*, seule entrée à l'étage 3 sans échec des étages 0 à 2 (constaté le 07/12/2026, consigne `pousser_tour` du connecteur : l'archive reçoit chaque échange au début du tour SUIVANT, donc le dernier échange d'un fil non clos peut lui manquer ; Claude Code, lui, s'archive par crochet) : quand le référent est « le dernier message », ou que le signal ne nomme aucun sujet (« vérifie » seul), et que le fil rendu à l'étage 0 ou lu aux étages 1 et 2 est un fil Chat, le dire en une ligne avec la date du dernier tour archivé, puis UN seul `recent_chats` du plus récent (n=1) pour comparer les dates à la minute, ou à défaut les queues elles-mêmes (dans un Projet ce tir est borné au Projet : un vide n'y prouve rien et se dit dans la même ligne). Rien de plus frais que l'archive : on s'arrête sur l'archive. Plus frais : le référent est la queue de ce `recent_chats`, lue à rebours, et l'archive ne vaut plus que comme contexte. Sur Claude Code ces deux outils n'existent pas : étage sauté, le dire en une ligne.
 4. *Toujours rien ?* UNE question précise à l'utilisateur, en citant ce qui a été fouillé. Session sans humain (ouvrier) : déposer un signal (`signals/`) qui cite ce qui a été fouillé, puis continuer le reste ou clore par un handoff, jamais d'attente.
@@ -103,7 +103,7 @@ Tout ce qui précède fiabilise la reprise APRÈS coup : un tour coupé/dégrad�
 
 ## 0. Bascule SIMPLIFIÉE pour les non-l'humain (1 mot -> bon fil, thinking pré-câblé, gravé le 29/06/26)
 
-Doctrine de bascule per-profil ASYMÉTRIQUE (le §1 ci-dessous porte la version l'humain = riche). l'humain vit un cas COMPLIQUÉ assumé (chantiers et fils entremêlés) : sa reprise reste RICHE (phrase complète + pointeurs chantier + état). Tous les AUTRES profils (un proche, un proche, un proche ; jamais un proche/un proche côté jauge) vivent un cas STRUCTURELLEMENT SIMPLE : au plus UN fil actif à la fois. On exploite cette simplicité pour rendre la reprise triviale.
+Doctrine de bascule per-profil ASYMÉTRIQUE (le §1 ci-dessous porte la version l'humain = riche). l'humain vit un cas COMPLIQUÉ assumé (chantiers et fils entremêlés) : sa reprise reste RICHE (phrase complète + pointeurs chantier + état). [SUPERSÉDÉ le 11/12/2026 pour « RICHE » appliqué à la PHRASE : elle fait 4 lignes et 600 caractères au plus ; la richesse vit dans le handoff qu'elle pointe ; ordre du 11/12/2026, section « La forme » plus bas] Tous les AUTRES profils (un proche, un proche, un proche ; jamais un proche/un proche côté jauge) vivent un cas STRUCTURELLEMENT SIMPLE : au plus UN fil actif à la fois. On exploite cette simplicité pour rendre la reprise triviale.
 
 **Le mécanisme « 1 mot -> bon fil » repose sur un fait dur :** un non-l'humain a AU PLUS UN fil actif. Donc son identité SUFFIT à désigner son fil sans ambiguïté. Le « 1 mot » est SON PRÉNOM (« un proche », « un proche »…). Pas de mot magique à mémoriser, pas de code : la personne écrit ce qu'elle sait déjà = son nom. Le prénom porte les DEUX réponses d'un coup : *qui* ([competence-privee]) ET *quel fil* (sa seule entrée de reprise active). C'est le double-usage de « Retrouver le fil » rendu déterministe par l'unicité du fil.
 
@@ -128,7 +128,7 @@ Rien d'autre. Pas de phrase de reprise longue, pas de pointeurs, pas de fichier 
 - Prénom ambigu / inconnu : retombe sur le portail normal de [competence-privee] (§2-3, micro-question), pas de devinette.
 - un proche / un proche : pas de jauge donc en pratique on ne LEUR ANNONCE pas de bascule chiffrée ; si une reprise leur est nécessaire, même mécanique 1-mot mais déclenchée par MOI / relayée à l'oral pour un proche (audio).
 
-**Frontière avec l'humain.** Pour l'humain, NE PAS simplifier : sa reprise reste riche (§1, §9). Le « 1 mot » est une doctrine NON-l'humain ; l'appliquer à l'humain perdrait du contexte porteur (l'inverse du besoin). Le forçage du §1 (on tranche + on donne le déclencheur à coup sûr) vaut pour TOUS ; seul le CONTENU du déclencheur diffère (prénom seul pour les autres ; phrase riche pour l'humain).
+**Frontière avec l'humain.** Pour l'humain, NE PAS simplifier : sa reprise reste riche (§1, §9). [SUPERSÉDÉ le 11/12/2026 pour la PHRASE servie à l'humain : 4 lignes et 600 caractères au plus, la version complète au handoff] Le « 1 mot » est une doctrine NON-l'humain ; l'appliquer à l'humain perdrait du contexte porteur (l'inverse du besoin). Le forçage du §1 (on tranche + on donne le déclencheur à coup sûr) vaut pour TOUS ; seul le CONTENU du déclencheur diffère (prénom seul pour les autres ; phrase riche pour l'humain).
 
 ## 0bis. Reprise INVISIBLE (le dernier geste humain tombe, gravé le 16/07/26)
 
@@ -161,7 +161,7 @@ Le §0 rend la reprise TRIVIALE (1 mot = son prénom) ; ce volet vise le cran d'
 
 **Identité V2 (décisions l'humain 16/07).** L'identité par appareil repose sur un SEUIL DE CONFIANCE VOIX + contexte automatique, pas sur le seul device. On SEGMENTE les profils (un profil sensible ne fuit pas dans un autre) MAIS on GARDE les connexions inter-profils NÉCESSAIRES (pas d'isolation totale : les liens utiles restent). Le versant produit vit dans la coquille V2 (renvoi `aiguilleur-execution` / forward-compat) ; ici seulement la doctrine de reprise.
 
-**Frontière avec l'humain.** Cas COMPLIQUÉ assumé (multi-fils entremêlés) : on NE tente PAS le 0-mot pour LUI comme raccourci de contenu ; sa reprise reste RICHE (§1, §2bis, §9). Le 0-mot est une doctrine PROFIL-SIMPLE côté CONTENU ; le confondre avec « moins de contexte » ancrerait le mauvais fil (l'inverse du besoin).
+**Frontière avec l'humain.** Cas COMPLIQUÉ assumé (multi-fils entremêlés) : on NE tente PAS le 0-mot pour LUI comme raccourci de contenu ; sa reprise reste RICHE (§1, §2bis, §9). [SUPERSÉDÉ le 11/12/2026 pour la PHRASE : 4 lignes et 600 caractères au plus, la richesse vit dans le handoff] Le 0-mot est une doctrine PROFIL-SIMPLE côté CONTENU ; le confondre avec « moins de contexte » ancrerait le mauvais fil (l'inverse du besoin).
 
 ## 1. Détecter et insister
 
@@ -310,6 +310,15 @@ faisait DOUBLER un acte irréversible.
 
 Leçon : `lessons/2026-09-19-une-phrase-de-reprise-capturee-a-rebours-date-du-dernier-tour-qui-l-a-emise.md`.
 
+## Le handoff rendu juste après une bascule peut être celui d'AVANT (gravé le 16/12/2026)
+
+`geste0` et `dernier_handoff` lisent le miroir R2, republié toutes les 30 minutes seulement ; GitHub n'est lu d'abord que si le jeton du Worker est valide (refusé, code 401, le 16/12/2026). Vécu deux fois : le 15/12/2026 à 10:53 et le 16/12/2026 à 00:54, une reprise collée quelques minutes après la poussée a reçu l'ancien handoff. Rattrapé les deux fois par « Lis sur origin/main », écrit dans la phrase de reprise.
+
+- **Côté sortant.** Déclencheur : je viens de pousser sur `main` un handoff et son `_LATEST.json`. Geste, AVANT de servir la phrase de reprise, depuis le worktree qui a poussé : `python engine/r2_state_publish.py --chantier <slug>`. Il relit `origin/main`, publie les deux fichiers, les relit sur R2 et nomme le handoff désormais rendu. Code 0 exigé ; code 2 = rien de publié, la cause est dite. Option inconnue = copie du dépôt en retard : la jouer depuis un worktree posé sur `origin/main`. La phrase de reprise garde « Lis sur origin/main » : c'est le filet si la publication a été sautée.
+- **Côté entrant.** Déclencheur, l'un des deux suffit : le handoff rendu ne porte pas la session (`2026-..#N`) que nomme la phrase de reprise ; ou son champ `source` dit « miroir R2 » avec une dernière passe antérieure à la bascule. Geste, avant tout autre : `git fetch -q origin`, puis `git show origin/main:handoffs/<slug>/_LATEST.json` et le handoff pointé (depuis Claude Chat, par le pont). `source` = « origin/main » : rien à relire.
+
+Leçon : `lessons/2026-12-16-chat-11-geste0-rend-un-handoff-perime-apres-une-bascule-recente.md`. crv: branchement-team 2026-12-16#14.
+
 ## Le négatif se DÉRIVE d'une lecture, et le ledger ne traverse la bascule que par un fichier (gravé le 23/09/2026)
 
 À la reprise, « rien ne t'attend » ne se déduit JAMAIS du silence du fil : il se lit dans `ledger_ouvert` du `handoffs/<chantier>/_LATEST.json` du prédécesseur, dans `state/livraisons-en-attente.md`, `state/forks-l'humain.json` et `signals_ouverts`. Symétriquement, à la bascule, le prédécesseur grave ses items RÉELLEMENT en attente d'un geste de l'humain dans `ledger_ouvert` (`action_proche`, `sonde` = une commande, `statut` open|snooze|kill, `reprises` N), et n'y écrit jamais un geste qui est le mien (publier, maintenir, diffuser, déployer, merger, pousser : ça se FAIT). Cas fondateur du 17/09 (plugin la-solution-chat), corps et automatisme : `huissier-de-livraison` G23 ; gardes `engine/hooks/ledger_perimetre_gate.py` (PreToolUse) et `engine/hooks/ledger_negatif_gate.py` (Stop), banc `engine/hooks/banc_ledger_bascule.py`. Chat claude.ai : pas de hook, ce paragraphe est la garde.
@@ -452,7 +461,8 @@ reprise ferme la session de fait : ce qui n'est pas moissonné à cet instant pa
 - **Jamais** de phrase de reprise sans moisson SOLDÉE : `[moisson-faite]` ET jauge fléchée dans la même réponse
   (durci le 11/10/2026). `[moisson-recoltee]` ne passe plus que si la réponse dit POURQUOI le pont est injoignable.
 - **Solde depuis Chat et Code de l'app, en UNE commande par le pont** (`run_powershell`), leçons déjà poussées :
-  `python [racine-locale] --session <id> --pourcent <X> --lecon lessons/<a>.md --skill-check <verdict>`.
+  `if((hostname) -ne '[noeud]'){ exit 9 }; $py=@('[profil-utilisateur]','[profil-utilisateur]')|?{Test-Path $_}|select -First 1; & $py [racine-locale] --session <id> --pourcent <X> --lecon lessons/<a>.md --skill-check <verdict>`.
+  Interpréteur par son chemin : sous le pont (compte Système), `python` n'est pas dans le PATH (mesure du 16/12/2026).
   Il vérifie les leçons sur `origin/main`, appelle `moisson-fin-session.py solde` sous le profil PC et rend
   `[moisson-faite]` et la ligne de jauge fléchée à recopier telles quelles. Code 2 = refus, la phrase ne se sert pas.
 - **Automatisme** : contrôle C17 de `engine/garde_de_sortie.py` (phrase servie = en-tête « phrase de reprise » suivi d'un
@@ -902,7 +912,7 @@ reprise cite, et l'ai-je ouverte ? » Si non, l'ouvrir. Une source citée et non
 ouverte est une dette qui se paie en **bégaiement de l'utilisateur** : il
 re-sert lui-même ce qui était déjà écrit.
 
-Cas fondateur du 12/08/2026, chantier `choixcatalogue-doulgeridis` : la reprise
+Cas fondateur du 12/08/2026, chantier `choixcatalogue-client` : la reprise
 nommait la session sortante, son handoff et quatre coord de bus. Handoff, bus
 et forward ont été lus ; la conversation source, non. Symptôme mesuré : titre
 automatique « restaurants parisiens » sur un dossier Corse puis Côte d'Azur.
@@ -1035,6 +1045,16 @@ La règle, avant de servir la phrase :
 Test fermé, haiku-capable : la phrase contient-elle une ligne de choix (choix, option, décision, verdict, arbitrage, réponse, retenu) sans valeur, c'est-à-dire un libellé terminé par « : » en dernière ligne, ou suivi de `____`, `...`, `<...>`, `[...]` ou d'un « X ou Y ? » ? OUI : la phrase ne part pas, je tranche d'abord.
 
 automatisme: CABLE G6, branche CHOIX EN BLANC de `engine/op_guard.py` (Stop, banc `engine/test_op_guard.py`) + C22 de `engine/garde_de_sortie.py` (V9 du veto, joué par le pont sur Claude Chat Claude.ai). Leçon : `lessons/2026-12-11-une-phrase-de-reprise-ne-laisse-jamais-un-choix-en-blanc.md`. crv: audit-ecosysteme-competences 2026-12-11#37.
+
+## Le prochain geste d'une phrase de reprise se mesure avant de s'écrire (gravé le 18/12/2026)
+
+Le cas. Le 16/12/2026, la phrase de la session 2026-12-16#24 ordonne « vérifie si [societe].com est libre, puis prépare avec moi l'achat du domaine » ; le plan du 15/12 disait déjà « acheter le nom de domaine ». Le domaine était acheté depuis octobre (DNS Cloudflare), l'hébergement tranché le 13/12. l'humain, 23h12 : « Le domaine est déjà acheté, ça avait pas percuté ? ». La section 2ter protège le LECTEUR ; celle-ci garde l'ÉMETTEUR.
+
+Test fermé, avant d'écrire le prochain geste d'une phrase de reprise ou une ligne de plan pour un humain :
+1. Le geste présume-t-il l'état d'un objet du monde (acheter, créer, réserver, choisir un outil, « vérifier si libre ») ? NON : écrire.
+2. OUI : cet état a-t-il été MESURÉ dans cette session (sonde directe, ou lecture de la conversation qui l'a tranché) ? NON : mesurer d'abord, puis écrire le geste sur l'état mesuré, mesure en clair dans la ligne.
+
+automatisme: COUVERT G5. Leçon : `lessons/2026-12-18-chat-14-le-prochain-geste-d-une-phrase-de-reprise-se-mesure-avant-de-s-ecrire.md`. crv: moisson-chat-14 2026-12-18.
 
 ## Surface vocale (conversation vocale de Claude Chat Claude.ai)
 

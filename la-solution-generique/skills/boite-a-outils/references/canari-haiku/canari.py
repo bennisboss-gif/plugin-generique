@@ -120,7 +120,7 @@ class Erreur(Exception):
 
 # --- Le transport. Isole derriere une classe pour que le banc puisse en injecter un faux. -------
 class Ollama:
-    def __init__(self, hote: str = HOTE_DEFAUT, timeout: int = 180):
+    def __init__(self, hote: str = HOTE_DEFAUT, timeout: int = 600):
         self.hote = hote.rstrip("/")
         self.timeout = timeout
 
@@ -129,7 +129,10 @@ class Ollama:
             "model": modele,
             "prompt": invite,
             "stream": False,
-            "options": {"temperature": TEMPERATURE, "seed": graine, "num_predict": 12},
+            # Fenetre sur mesure (18/12/2026) : sans num_ctx, Ollama coupe l'invite a 2048 jetons ; mesure sur [noeud],
+            # prompt_eval_count=2050 pour skills/canari-haiku/SKILL.md (12 789 caracteres) : le bras lisait un protocole tronque.
+            "options": {"temperature": TEMPERATURE, "seed": graine, "num_predict": 12,
+                        "num_ctx": max(4096, len(invite) // 2 + 512)},
         }).encode("utf-8")
         req = urllib.request.Request(
             f"{self.hote}/api/generate", data=corps,
@@ -139,6 +142,45 @@ class Ollama:
                 return json.loads(r.read().decode("utf-8")).get("response", "")
         except (urllib.error.URLError, OSError, ValueError, TimeoutError) as exc:
             raise Erreur(f"{modele}: {type(exc).__name__}") from exc
+
+
+class Claude:
+    """Bras faible LIVE (18/12/2026) : Haiku 5.5 par `claude -p` sur l'ABONNEMENT, contexte minimal
+    (meme montage que apps/relais-pensees-un proche/etage_llm.py, ~670 jetons fixes). Choisi plutot que
+    l'API : le relais n'a AUCUNE cle API (--bare l'exigerait, et la garde api_facturee_gate refuse
+    l'API facturee), donc l'API serait un nouveau poste de cout, le CLI zero cout marginal.
+    Pas de graine ni de temperature reglables : la variance vient des passes."""
+    def __init__(self, timeout: int = 180):
+        self.timeout = timeout
+        self.cout_usd = 0.0
+        self.appels = 0
+
+    def interroger(self, modele: str, invite: str, graine: int) -> str:
+        import subprocess, tempfile
+        cmd = ["claude", "-p", invite, "--model", modele, "--setting-sources", "", "--strict-mcp-config",
+               "--disable-slash-commands", "--tools", "", "--no-session-persistence",
+               "--system-prompt", "Tu reponds par un seul mot, sans phrase.", "--output-format", "json"]
+        try:
+            with tempfile.TemporaryDirectory() as vide:
+                p = subprocess.run(cmd, cwd=vide, capture_output=True, text=True, encoding="utf-8",
+                                   timeout=self.timeout, creationflags=0x08000000 if sys.platform == "win32" else 0)
+            d = json.loads(p.stdout)
+        except (subprocess.SubprocessError, OSError, ValueError) as exc:
+            raise Erreur(f"{modele}: {type(exc).__name__}") from exc
+        if d.get("is_error"):
+            raise Erreur(f"{modele}: is_error")
+        self.appels += 1
+        self.cout_usd += d.get("total_cost_usd") or 0.0
+        return d.get("result", "")
+
+
+class Routeur:
+    """Un modele `claude-*` va au CLI, tout autre a Ollama : bras faible Haiku, bras fort local."""
+    def __init__(self, ollama, claude):
+        self.ollama, self.claude = ollama, claude
+
+    def interroger(self, modele: str, invite: str, graine: int) -> str:
+        return (self.claude if modele.startswith("claude-") else self.ollama).interroger(modele, invite, graine)
 
 
 def parser_canari(texte: str) -> list[dict]:
@@ -177,15 +219,20 @@ def lire_bras(backend, modeles: list[str], invites: list[str], choix: set[str],
     """
     lectures: list[list[str]] = [[] for _ in invites]
     erreurs = [0 for _ in invites]
+    from concurrent.futures import ThreadPoolExecutor
+
+    def lire(modele, i, passe):
+        try:
+            return i, normaliser(backend.interroger(modele, invites[i], graine=1000 + passe), choix)
+        except Erreur:
+            return i, None
+
     for modele in modeles:
-        for i, invite in enumerate(invites):
-            for passe in range(passes):
-                try:
-                    brut = backend.interroger(modele, invite, graine=1000 + passe)
-                except Erreur:
-                    erreurs[i] += 1
-                    continue
-                rep = normaliser(brut, choix)
+        # Un modele `claude-*` (CLI, ~15 s l'appel, aucun chargement a payer) se lit en parallele ; un modele local reste SEQUENTIEL
+        # (un seul GPU, et chaque bascule de modele recharge des Go : voir la note ci-dessus).
+        travaux = [(modele, i, passe) for i in range(len(invites)) for passe in range(passes)]
+        with ThreadPoolExecutor(max_workers=6 if modele.startswith("claude-") else 1) as pool:
+            for i, rep in pool.map(lambda t: lire(*t), travaux):
                 if rep is None:
                     erreurs[i] += 1
                 else:
@@ -338,7 +385,10 @@ def main(argv: list[str] | None = None) -> int:
     if not a.protocole:
         ap.error("donne un protocole, ou --inventaire RACINE")
     texte = Path(a.protocole).read_text(encoding="utf-8", errors="replace")
-    r = mesurer(texte, Ollama(a.hote), a.faibles.split(","), a.fort, a.passes)
+    claude = Claude()
+    r = mesurer(texte, Routeur(Ollama(a.hote), claude), a.faibles.split(","), a.fort, a.passes)
+    if claude.appels:
+        print(f"[canari] bras Claude : {claude.appels} appel(s), cout declare {claude.cout_usd:.4f} USD (abonnement).")
 
     if a.json:
         print(json.dumps(r, ensure_ascii=False, indent=2))

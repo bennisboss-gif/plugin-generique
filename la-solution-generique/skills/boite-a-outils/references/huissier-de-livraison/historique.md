@@ -36,3 +36,7 @@ Ledger seed = `state/livraisons-en-attente.md`. A installer cote disque (~/.clau
 ```text
 ## Surface vocale (conversation vocale Claude.ai)
 ```
+
+## 22/12/2026 (ouvrier fusion-un proche)
+
+Ajout sans ligne retirée : G20 élargie au lecteur « autre IA ».

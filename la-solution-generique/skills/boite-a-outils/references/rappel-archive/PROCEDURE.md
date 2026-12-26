@@ -4,12 +4,11 @@ portee: ouverte
 description: >-
   Rappel dans l'archive conversationnelle (R2, tout chat+code) ET dans les TRANSCRIPTS de sessions
   locaux (~/.claude/projects, horizon LIVE), a REBOURS des timestamps, en 3 passes : recence ->
-  mots-cles idf -> filet plein-texte (exhaustif SEULEMENT si la passe 3 conclut : lire
-  p3_exhaustif ; un timeout n'est pas un resultat). CRITERE = RECENCE ("la derniere version") :
-  boucler jusqu'a ZERO nouveau resultat, chaque corpus a son horizon, clore sur un hash. Trier par
-  RECENCE, JAMAIS par volume ; lire le CONTEXTE d'une mention.
-  S'AUTO-DECLENCHE quand rappeler un echange passe servirait (sujet deja
-  vu, "on en a deja parle", reprise, erreur deja vue) ET sur toute question d'ETAT COURANT (qui
+  mots-cles idf -> filet plein-texte. CRITERE = RECENCE ("la derniere version") :
+  boucler jusqu'a ZERO nouveau resultat. Trier par RECENCE, JAMAIS par volume.
+  S'AUTO-DECLENCHE AVANT TOUT PLAN des que la demande designe un existant ("comme la dernière
+  fois", "on reprend", "la passe précédente"), quand rappeler un echange passe servirait (sujet déjà
+  vu, "on en a déjà parlé", reprise, erreur déjà vue) ET sur toute question d'ETAT COURANT (qui
   porte quel chantier, qui travaille sur quoi). DECLENCHEURS EXPLICITES : "rappel", "cherche dans
   l'archive", "quand a-t-on parle de", "qu'est-ce que j'ai dit sur X", "la derniere version de X",
   "quelle session porte X". Jamais noye dans un copier-coller. Garde dure : pur LIRE.
@@ -17,17 +16,50 @@ description: >-
 
 # Rappel archive
 
+> Déplacé de la description le 16/12/2026 (plafond de 1024 octets UTF-8, sonde `python engine/sonde_description_octets.py --seulement rappel-archive`) : « exhaustif SEULEMENT si la passe 3 conclut : lire p3_exhaustif ; un timeout n'est pas un résultat » ; « chaque corpus a son horizon, clore sur un hash » ; « lire le CONTEXTE d'une mention ».
+
 Compétence-réflexe de RAPPEL sur la mémoire persistante parfaite. Jumelle-lectrice de **journal-de-bord** (qui CAPTURE chaque tour) : l'une écrit la mémoire, celle-ci la RETROUVE. La vérité cherchée vit dans l'**archive R2** (bucket `[bucket]`, préfixe `archive/`, index `archive/_INDEX.json`), pas dans l'outil de recherche de session.
+
+## Lire avant de bâtir : la note n'est pas le passé (16/12/2026)
+
+Ordre du 16/12/2026, 02:39 : « au lieu de me demander, aller chercher dans les conversations était évident normalement, donc rend générale la règle [...] corrige la cause de ce dysfonctionnement ». <!-- accents-ok : verbatim de l'humain -->
+
+**La cause.** Une note mémoire dit OÙ regarder ; elle ne contient pas ce qui a été fait, trouvé, livré et jugé. La prendre pour le passé fait bâtir un plan sur un résumé, et lancer la lecture du passé en même temps que la construction revient au même : le plan est déjà écrit quand la lecture arrive. La lecture est donc un préalable BLOQUANT, jamais une étape parmi d'autres.
+
+**Deux questions fermées, au premier tour et à chaque nouvelle demande, avant tout plan :**
+
+- **Q1. La demande désigne-t-elle un existant ?** Un de ces signes suffit : « on reprend », « comme la dernière fois », « la passe précédente », un chantier, un livrable, un échange passé, une méthode ou un résultat cité sans être redit. NON : cette section ne s'applique pas.
+- **Q2. Mes sources déjà lues disent-elles les QUATRE : ce qui a été FAIT, TROUVÉ, LIVRÉ, et JUGÉ par la personne ?** Comptent : la note, le handoff à jour du chantier, une phrase de reprise complète. Une case est remplie par un fait précis (une date commune à la note suffit) ; « aucun avis exprimé », lu dans une conversation, remplit JUGÉ. 4 sur 4 : avancer sans rien relire. 3 ou moins : lire d'abord, gestes ci-dessous.
+
+**Q1 oui et Q2 non : ces gestes, EN SÉQUENCE.** Tant que le geste 4 n'est pas fait : aucun plan, aucune forme de livrable, aucune recherche externe, aucun ouvrier lancé, aucune question à la personne, et aucun de ces gestes lancé en parallèle de la lecture.
+
+1. **Trouver les ids des conversations du sujet.** Id déjà connu : geste 2. Sinon `[noeud]:dernier_handoff("<slug>")`, puis selon l'âge :
+   - moins de 10 jours : `[noeud]:sessions_view(all=true)`, filtré sur `chantier` et `focus` ;
+   - tout âge, et toujours depuis Claude Code : `grep -n -B5 -A2 "Chantier(s) :.*\b<slug>\b" state/traces-sessions/<AAAA>/<AAAA-MM>.md` ; depuis Claude Chat Claude.ai, la même recherche par `LIVE_AGIR:run_powershell` (`Select-String -Context 5,2`) sur `[racine-locale]`.
+   Le titre d'une trace porte la date et le rang : `PC-Chat__11-12-2026-09h13__#28` donne l'id `2026-12-11#28`. « TRACE NON EXPLOITABLE » dit que la session n'a laissé aucun fichier au dépôt, jamais que la conversation est vide ou perdue.
+2. **Lire le verbatim, UNE conversation à la fois**, de la plus récente à la plus ancienne : `[noeud]:lire_transcript("forward/forward-<AAAA-MM-JJ>-chat-<n>.jsonl")` ; session Claude Code : la clé `[cle-archive]` rendue par `chercher_archive`. `truncated: true` : rappeler avec l'`offset` indiqué. Clé introuvable : noter l'id et son focus, passer à la précédente (le journal du drain, Passe 0, étape 4, dit si elle est perdue). **Arrêt : les quatre cases sont remplies**, ou cinq conversations lues sans rien de neuf.
+3. **Ouvrir le livrable que ces conversations citent** (sur Claude Chat Claude.ai, `list_artifacts` avec le nom du chantier le rend aussi).
+4. **Remplir les quatre cases**, une ligne chacune avec l'id de sa conversation. La case JUGÉ cite les mots de la personne. Puis seulement, le plan : il reprend ce qui a été jugé bon, laisse ce qui a été rejeté, et la demande du jour l'emporte sur l'ancienne partout où elle la contredit.
+
+**Recherche expirée, vide, ou trace maigre : changer d'angle, jamais conclure.** Les angles, dans l'ordre : le handoff et les ids (geste 1), `chercher_archive` sans `deep` avec deux à quatre mots distinctifs (marque, ville, montant, nom propre), `list_artifacts` du chantier, les clés `forward/` du jour. Tous joués et une case encore vide dont le plan dépend : marqueur `[ARCHIVE-FIRST: ...]` avec les angles joués, et UNE question sur cette seule case ; en session sans humain, un signal au lieu de la question, et le reste avance.
+
+**Hors de cette section** : une demande de niveau 1 (`regime-projet`) et un sujet neuf.
+
+> **Cas d'école : [noeud], 16/12/2026.** l'humain, 02:34 : reprendre les recherches pour le futur nœud [noeud], budget 8 000 €, comme la dernière fois, « sauf si ce n'était pas du tout concluant ». La session lit la seule note `/areas/lm.md`, forme son plan, et lance `chercher_archive` en parallèle de gestes de construction. La note portait les anciens paliers et ne disait pas si la dernière fois avait conclu : Q2 valait non. l'humain arrête à 02:36 : « tu as lu les conversations correspondantes ? ». <!-- accents-ok : verbatim de l'humain -->
+> La recherche profonde avait expiré à 230 s (dit par la session de Chat). Mesuré ensuite depuis Claude Code par l'ouvrier qui a écrit cette section : `chercher_archive` sans `deep` sur « SUPRIM Douai leboncoin RTX 5090 [noeud] » n'a rendu aucune conversation du 11/12 (cinq motifs non couverts), alors que la session de Chat dit y avoir retrouvé le passé ; les six conversations du 11/12 (`#8`, `#13`, `#20`, `#24`, `#28`, `#30`) étaient toutes nommées par `state/traces-sessions/2026/2026-12.md`, sous des traces « NON EXPLOITABLE », cinq se lisent en un appel par leur clé `forward/`, la dernière, `#30`, est introuvable. La `#28` porte le jugement qui manquait, au moins en partie : « fait beaucoup plus court et compact », « l'ordinateur que tu m'as montré sur leboncoin est parfait mais publié il y a 19 jours [...] trouve moi d'autres pépites comme ça ». <!-- accents-ok : verbatim de l'humain -->
+
+Leçon : `lessons/2026-12-16-lire-avant-de-batir-la-note-n-est-pas-le-passe.md`. Sœurs : PORTE ZÉRO (`chef-de-l-operationnel`) garde ce qu'on écrit POUR un humain ; « Ce qui existe déjà » (`spawn-cli-autonome`) garde la mission d'un ouvrier ; ici, on garde mon propre premier plan.
 
 ## Passe 0 : retrouver une conversation Chat passée (gravure du 13/12/2026)
 
 Avant toute passe de `chercher_archive`, dès qu'on cherche un échange Chat passé (« je retrouve pas la conversation », « on en avait parlé », une reprise sans id). Leçon `lessons/2026-12-12-une-conversation-chat-se-retrouve-par-son-id-pas-par-chercher-archive.md` ; promotion décidée le 27/08/2026, livrée le 13/12/2026.
 
-1. `[noeud]:sessions_view(all=true, hours=<large>)` : filtrer `focus` et `chantier` par un mot du sujet, trier par `last_seen` décroissant. C'est le à-rebours du Chat.
+1. `[noeud]:sessions_view(all=true)` : filtrer `focus` et `chantier` par un mot du sujet, trier par `last_seen` décroissant. C'est le à-rebours du Chat, sur 10 jours au plus, quel que soit `hours` (`JOURS_MAX` de `mcp-server/src/sessions.ts`, mesuré le 16/12/2026) ; au-delà, `state/traces-sessions/` (section « Lire avant de bâtir », geste 1).
 2. `LIVE_AGIR:resoudre_conversation("<id>" ou "#N")` : rend titre, heure de Paris, label et clé `chat-conv/<id>.json`. Un `#N` nu peut viser deux jours : l'outil rend les deux candidats, retaper l'id exact.
 3. Le verbatim se lit par `[noeud]:lire_transcript("forward/forward-<AAAA-MM-JJ>-chat-<n>.jsonl")`, clé déduite de l'id `<AAAA-MM-JJ>#<n>`. `lire_transcript` refuse les clés `chat-conv/` (préfixes bornés à `archive/`, `forward/`, `backfill/`).
 4. Clé absente : le journal `[racine-locale]` sur [noeud] dit si la session a jamais poussé. Absente du journal = contenu perdu, et c'est une réponse.
 5. Seulement ensuite `chercher_archive`, pour le Code et pour le Chat déjà ingéré sous `[cle-archive]`.
+6. Retrouvée n'est pas attribuée : `who` du registre et « interlocuteur » des traces valent « l'humain » par défaut. Avant de servir à quelqu'un ce qui reste de la conversation, prouver son auteur : garde du PROPRIÉTAIRE, G29 de `huissier-de-livraison`.
 
 Borne mesurée le 13/12/2026 : `chercher_archive`, scope `all`, 12 713 documents, n'a rendu aucune session Chat de décembre sur un sujet dont deux sessions Chat parlent mot pour mot. Sa récence ne rend que du Claude Code, ses touches Chat datent de juin et juillet 2026. Une absence là ne prouve rien sur l'existence d'une conversation Chat.
 
@@ -45,7 +77,7 @@ Le script est le 20 % facile. Le piège mortel (vécu avec journal-de-bord : bâ
 - **ARCHIVE-FIRST, les DEUX facettes (renforce G5 ; gate `archive_first_gate.py` ; ordre 24/07)** : la fouille à rebours protège contre DEUX fautes récurrentes. **(L1 ASK)** avant de DEMANDER à l'humain de me RE-fournir un fait/artefact de notre histoire, je le CHERCHE moi-même (ce skill) ; ne jamais lui faire refaire un travail que je peux faire seul. **(L2 REBUILD)** un artefact réputé exister dans le passé (installeur, étalon, GUI, asset, logo, SDI, doc de référence) se RETROUVE à rebours jusqu'à confiance HAUTE avant de le rebâtir OU de le redemander ; un pointeur « tête de lignée / pérennisé » est un indice DATÉ qui rate les évolutions postérieures, JAMAIS la vérité courante (ratage SDI-VLC ×3). **PROTOCOLE** : rayon croissant (96 h puis élargi) ; confiance HAUTE (dernière version datée corroborée) vs BASSE (introuvable/ambigu). **FALLBACK gradué si BASSE** : ne PAS re-générer depuis un pointeur périmé, ne PAS demander à froid ; nommer le meilleur candidat DATÉ, puis demander à l'humain le point PRÉCIS manquant EN DERNIER recours, PORTANT les reçus de fouille. Exception honnête : ce qui n'existe vraiment nulle part (tail d'un message tronqué à la saisie) se DIT, jamais s'invente. **MARQUEUR partagé skill↔gate** : `[ARCHIVE-FIRST: cherché <sources> à rebours <rayon>, confiance <HAUTE|BASSE>, donc <je livre X | je remonte à l'humain le point précis Y>]`. Le gate (Code) est l'organe d'enforcement ; ce skill porte le réflexe sur TOUTES surfaces (Chat inclus, où le hook n'atteint pas). Mémoire sœur : `remonter-a-rebours-avant-de-rebatir-du-passe`.
 
 **DÉCLENCHEURS EXPLICITES** (phrase courte et dédiée, jamais noyés dans un copier-coller) :
-`rappel` · `cherche dans l'archive` · `retrouve la conv` · `qu'est-ce que j'ai dit sur X` · `quand a-t-on parlé de` · `fouille mes conversations` · `qu'est-ce qui a changé` · `qu'a-t-on utilisé` · `quel canal/outil` · `la dernière version de X` · `quelle session porte X`
+`rappel` · `cherche dans l'archive` · `retrouve la conv` · `qu'est-ce que j'ai dit sur X` · `quand a-t-on parlé de` · `fouille mes conversations` · `qu'est-ce qui a changé` · `qu'a-t-on utilisé` · `quel canal/outil` · `la dernière version de X` · `quelle session porte X` · `comme la dernière fois` · `on reprend` · `la passe précédente`
 
 **Garde anti-faux-positif** : si ces termes apparaissent au milieu d'un bloc collé (doc, code, message transféré), rester inerte. En cas de doute réel, une question d'une ligne.
 

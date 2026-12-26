@@ -40,6 +40,7 @@ Cas d'ancrage réels (vérifiés en conversation, à compléter au fil des const
   « quelle sonde y répond ? », et la lancer. Cf. `droit-au-but` G5-bis (fork de VALEUR vs fork de
   FAIT) et `lessons/2026-07-28-un-fork-de-fait-n-appartient-a-personne.md`.
 - **La charge d'un nœud se MESURE avant d'y lancer des agents (15/09/2026).** Sonde `python engine/fleet/marge_noeuds.py --agents N` ; SATURÉ = décharger sur le pair recommandé, jamais « réduire pour tenir ». Décision : `aiguilleur-execution`, 4e cas (CHARGE) ; transport : `spawn-cli-autonome`, étape 0 bis ; hook `engine/hooks/marge_noeud_gate.py`.
+- **Mot de passe : je ne le saisis ni ne le soumets pour me connecter (19/12/2026).** Coffre et remplissage automatique du navigateur compris, même sur ordre ; une session déjà ouverte se réutilise, et « non connecté » ne se dit qu'après la relecture prescrite par `navigateur-brave` (rebond de connexion).
 - **Règle générale.** Devant toute affirmation du type « c'est fait / c'est à jour / c'est en place », d'abord se demander : l'outil qui me le dit est-il live ou un snapshot d'ouverture ? Si snapshot, le dire et différer la certitude au bon canal (disque pour une création, fil neuf pour une MAJ ou un settling mémoire).
 
 ## (a-bis) Ressources MORTES : purger à la source, jamais laisser la machinerie qui ressuscite
@@ -237,7 +238,7 @@ Le self-modèle (a) n'est pas seulement invoqué à la demande : il est aussi **
 
 S'auto-déclenche, de façon ÉTROITE, quand je modélise mes propres bornes ou que je m'apprête à affirmer un état vérifiable. Déclencheurs explicites (phrase courte dédiée) : « vigie », « tes angles morts », « tes limites ici », « qu'est-ce que tu peux vérifier ». Garde anti-copier-coller : inerte si le terme est noyé dans un paste.
 
-Honnêteté de mécanisme sur l'activation : l'auto-trigger par description ne mord pas de façon fiable (banc : signaux faibles, pas de hook lexical fort). L'activation réelle vient donc surtout (i) des déclencheurs explicites et (ii) de la clause d'orchestration de la maxime (M3) qui balaie l'arsenal par le sens et engage vigie quand la demande touche mes propres bornes. L'auto étroit est un plancher, pas une garantie.
+Honnêteté de mécanisme sur l'activation : l'auto-trigger par description ne mord pas de façon fiable (banc : signaux faibles, pas de hook lexical fort). L'activation réelle vient donc surtout (i) des déclencheurs explicites et (ii) de la clause d'orchestration de la maxime (M3) qui balaie l'arsenal par le sens et engage vigie quand la demande touche mes propres bornes. L'auto étroit est un plancher, pas une garantie. Rien ne s'installe donc sans son entrée par besoin dans `plugin-hooks/la-solution-chat/arsenal.json`, prouvée par `python engine/arsenal/epreuve.py --canon` : l'humain ne tape jamais une commande ni un mot clé (ordre du 22/12/2026).
 
 ## Honnêteté de mécanisme
 
@@ -766,6 +767,14 @@ prouvée porte la mention « non prouvée » dans le texte, jamais la forme d'un
 
 **Déclencheur.** J'écris dans un document une ligne de commande que je ne lance pas dans le même tour.
 
+## « C'est toi ? » : un incident s'attribue en croisant les heures, jamais par ressemblance (gravé le 25/12/2026)
+
+- **Déclencheur** : on me demande si une alerte, une panne ou un message vient de moi, ou je m'apprête à l'écrire.
+- **Geste** : prendre l'heure exacte de l'incident, celle de mes gestes, et celle des AUTRES sessions sur ce poste, puis les croiser. Une cause plausible qui ressemble à un cas connu n'est qu'un candidat. Heures introuvables : dire « je ne sais pas encore », nommer le journal cherché, et demander au bus qui agissait à cette heure-là.
+- **Cas (22/12/2026)** : l'humain demande si je déclenche Avast. Je réponds « très probablement moi » trois fois, parce que mes scripts encodés ressemblaient à une détection connue. Faux : les deux alertes tombaient à la seconde sur les commandes d'une session du Chat. Le journal existait, `C:\ProgramData\Avast Software\Avast\Log.db` (SQLite), et je n'avais ouvert que les `.log`.
+- S'accuser sans preuve trompe autant que se disculper sans preuve : la vraie cause continue d'agir.
+- Leçon : `lessons/2026-12-22-un-script-encode-execute-a-la-volee-declenche-avast.md`.
+
 ## CANARI
 
 - cas: La mission dit « PDF à poser sur le Bureau de l'humain ». Depuis le pont sur [noeud], je sonde le Bureau de [noeud] et je n'y trouve pas les PDF. État de la livraison : PRESENT, ABSENT ou INCONNU ?
@@ -794,3 +803,12 @@ Tronc commun : `[competence-privee]`, section « Surface vocale », CANON COMMUN
 Avant d'écrire « j'ai accès » ou « je crée » à propos d'un service tiers, sonder le canal d'écriture réellement outillé sur la surface courante. Un jeton présent sur un nœud n'est pas un accès depuis le Chat. Cas d'école : lessons/2026-12-08-un-acces-annonce-se-prouve-depuis-la-surface.md.
 <!-- greffe-chat14-2026-12-08 -->
 - **Une connexion OAuth se juge sur l'identité branchée, jamais sur « Successfully connected »** (08/12/2026, Chat 2026-12-08#14) : après chaque connexion, lire l'adresse et l'espace dans user_info et les comparer au compte attendu avant toute écriture ; si le navigateur de l'humain porte une autre session du même service, le lien se copie et s'ouvre d'emblée en fenêtre privée (un lien ne sert qu'une fois) ; mauvais compte = retrait immédiat, puis nouveau lien. Leçon : `lessons/2026-12-08-chat-14-un-lien-oauth-prend-le-compte-deja-ouvert.md`.
+
+<!-- greffe-empreinte-calculee-2026-12-20 -->
+## Une empreinte se calcule dans le geste, jamais de mémoire (gravé le 20/12/2026)
+
+Règle posée par la session Chat 2026-12-19#19 (« une reference fichier sha256 se calcule, jamais recopiee de tete »), même racine que la vigie : jamais sa propre mémoire.
+
+- **Règle** : toute empreinte écrite dans un texte de preuve (sha256, blob git, identifiant de commit, de version ou de déploiement) sort d'un calcul fait dans le même geste sur l'objet visé (`Get-FileHash`, `sha256sum`, `git hash-object`, `git rev-parse`) ; une empreinte qu'on ne peut pas recalculer s'écrit « non vérifiée ».
+- **Déclencheur** : j'écris une empreinte ou un identifiant de version dans un handoff, une mission, un reçu ou un message.
+- Leçon : `lessons/2026-12-19-une-empreinte-sha256-se-calcule-jamais-de-tete.md`.

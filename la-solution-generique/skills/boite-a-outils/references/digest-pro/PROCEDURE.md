@@ -22,7 +22,7 @@ Thèmes et requêtes :
 - `securite` : HN `security` · GitHub `topic:security` · Dev.to `security` · arXiv `cat:cs.CR`
 - `cloud-infra` : HN `kubernetes` · GitHub `topic:kubernetes` · Dev.to `devops` · arXiv `cat:cs.DC`
 - `windows-endpoint` : HN `windows` · GitHub `topic:powershell` (et `topic:intune`) · Dev.to `windows`
-- `claude-ecosysteme` : GitHub `topic:claude` · HN `claude` (recoupe le substrat de la future découverte de skills) [CORRIGÉ le 07/12/2026 : la découverte de skills existe, c'est la compétence find-skills (adaptée le 16/09/2026), qui interroge l'annuaire public skills.sh par son API de recherche et non ce substrat de fetch ; source : skills/find-skills/SKILL.md, l. 4, 9 et 33]
+- `claude-ecosysteme` : GitHub `topic:claude` · HN `claude` (recoupe le substrat de la future découverte de skills) [CORRIGÉ le 07/12/2026 : la découverte de skills existe, c'est le Mode C de skill-check (ex find-skills, adaptée le 16/09/2026, fusionnée le 18/12/2026), qui interroge l'annuaire public skills.sh par son API de recherche et non ce substrat de fetch ; source : skills/skill-check/SKILL.md, « Mode C »]
 
 Synthèse : registre technique brut, dense, droit au but. Pour chaque item, l'angle est "qu'est-ce que ça change pour ma stack ou mon parc" (impact concret : faille à patcher, outil à tester, version à suivre). Pas de vulgarisation, il connaît le domaine.
 
@@ -84,7 +84,7 @@ Trier par score décroissant, dédoublonner par URL/titre, garder le top du prof
 - EXPLICITES : 'mon digest', 'le digest', 'le décryptage', «résume-moi l'actu», 'actu', «qu'est-ce qui bouge en X», «qu'est-ce qui bouge en IA». Jamais si le terme est noyé dans un copier-coller.
 
 ## Notes
-- Substrat de fetch MUTUALISÉ avec la future découverte de skills (item 2 du lot Veille) : même moteur, autres requêtes (GitHub `topic:claude`, etc.) plus un sas sécurité côté découverte. [CORRIGÉ le 07/12/2026 : la découverte de skills existe, c'est la compétence find-skills (adaptée le 16/09/2026), qui interroge l'annuaire public skills.sh par son API de recherche et non ce substrat de fetch ; son sas est la chaîne skill-check puis skill-forge ; source : skills/find-skills/SKILL.md, l. 4, 9 et 33]
+- Substrat de fetch MUTUALISÉ avec la future découverte de skills (item 2 du lot Veille) : même moteur, autres requêtes (GitHub `topic:claude`, etc.) plus un sas sécurité côté découverte. [CORRIGÉ le 07/12/2026 : la découverte de skills existe, c'est le Mode C de skill-check (ex find-skills, adaptée le 16/09/2026, fusionnée le 18/12/2026), qui interroge l'annuaire public skills.sh par son API de recherche et non ce substrat de fetch ; son sas est la chaîne skill-check puis skill-forge ; source : skills/skill-check/SKILL.md, « Mode C »]
 - Pas de cache persistant (zéro infra) : chaque tirage re-fetch. Donc tirer à la demande, ne pas marteler les sources en boucle.
 - L'appli d'un proche reste la référence de cette recette ; si un jour l'humain veut un tableau de bord auto-hébergé en plus, c'est elle qu'on déploie, ce skill reste valable en parallèle. [CORRIGÉ le 07/12/2026 : « L'appli d'un proche » = l'appli auto-hébergée d'agrégation RSS (Node/Express) que ce collègue de l'humain lui a remise le 18/06/2026 (archive `veille-tech.zip`) ; elle n'est pas au dépôt (git ls-files, 07/12/2026), donc aucune copie à déployer n'y est localisée ; source : archive Claude Chat Claude.ai du 18/06/2026 « Enrichissement du chantier avec compétences parallèles » (6b30bcc0), et veille-techno l. 31]
 

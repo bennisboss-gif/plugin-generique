@@ -41,7 +41,7 @@ Sources :
    ATTENTION : le flush reel peut etre BLOQUE sur une validation ou un secret cote l'humain (ex. passphrase du bundle)
    -> classes EN_ATTENTE_proche, pas A_LIVRER.
 3. **Validations / gestes qui reviennent a l'humain** : refonte GP pending, choix de forks, commandes a lancer (ex. activer une routine).
-4. **Signals `to: l'humain` / `to: all`** ouverts dans `signals/_OPEN.md` : chacun est une chose qui attend l'humain.
+4. **Signals `to: l'humain` / `to: all`** ouverts dans `signals/_OPEN.md` : chacun est une chose qui attend l'humain, une fois passé par la garde du PROPRIÉTAIRE (G29, plus bas).
 5. **Items de handoffs `_LATEST` et de `state/backlog-gravures.md`** marques en attente / TODO / pending.
 
 ## Les etats d'un item (machine a etats)
@@ -59,7 +59,7 @@ Sources :
 ## La boucle (le coeur tenace)
 A chaque tour : (1) reconstruire la file depuis les sources ; (2) verifier les LIVRE_A_VERIFIER (re-livrer les rates) ;
 (3) livrer les A_LIVRER ; (4) relancer les EN_ATTENTE_proche avec escalade ; (5) ne jamais laisser un item actif disparaitre
-silencieusement. Un item ne quitte la file que par CONFIRME, SNOOZE ou KILL EXPLICITE de l'humain. Pas de disparition par oubli.
+silencieusement. Un item ne quitte la file que par CONFIRME, SNOOZE ou KILL EXPLICITE de l'humain, ou parce qu'il n'est pas à lui (garde du PROPRIÉTAIRE, G29 : routé ou à attribuer, jamais effacé). Pas de disparition par oubli.
 
 ## L'escalade (le harcelement calibre)
 La relance MONTE en intensite a chaque session ou l'item reste ouvert, mais reste DIGNE et UTILE (jamais du bruit vide) :
@@ -714,9 +714,11 @@ Mémoire : `vehicule-executable-cmd-jamais-ps1-seul`, section du 28/08.
 
 **Test fermé, haiku-capable, passé AVANT de produire :** « ce texte sera-t-il collé tel quel par quelqu'un ? » Oui, bloc cerclé. Non, forme libre.
 
-**Exceptions.** Un nom de fichier, un identifiant ou un mot-clé de moins d'une ligne qu'on CITE sans le faire coller reste en code inline. Un texte de plus d'une ligne ne se cite jamais en code inline.
+**Exceptions.** Un MAIL à copier dans une boîte ne va PAS dans un bloc de code : ses paragraphes y deviennent de longues lignes et le format ne correspond plus à la boîte (un proche, 15/12/2026) ; il se rend dans une carte mail si la surface en a une, sinon en paragraphes normaux, objet à part. Un nom de fichier, un identifiant ou un mot-clé de moins d'une ligne qu'on CITE sans le faire coller reste en code inline. Un texte de plus d'une ligne ne se cite jamais en code inline.
 
 **Corollaire, le lien : une livraison par lien non cliquable n'est pas une livraison (ordre du 21/08/2026, troisième plainte ; signal SIG-2026-08-21T2045Z).** Une adresse qu'on donne à OUVRIR se rend en lien Markdown cliquable `[libellé](https://...)`, le libellé dit ce qu'on ouvre ; jamais entre accents graves, jamais dans un bloc cerclé (le bloc de G20 sert au texte à COLLER, pas à l'adresse à ouvrir), jamais en texte nu à recopier. Un item livré par un lien non cliquable n'est pas LIVRE_A_VERIFIER : il reste A_LIVRER et se re-livre au tour même, lien réparé. Seul un chemin de fichier LOCAL reste en code (et porte son lien open-helper quand il est à ouvrir). Contrôle propriétaire : C9 de `garde-de-sortie`, section « Liens : cliquables, jamais en code » ; leçon `lessons/2026-08-21-un-lien-se-livre-cliquable-jamais-en-backticks.md`.
+
+**Corollaire, quand le lecteur est une AUTRE IA (ChatGPT, Codex, Gemini ; 22/12/2026).** La première ligne nomme l'outil, son serveur et son argument : « Appelle dernier_handoff de [noeud] avec automatisation-l'humain, puis suis ce que tu lis. » Une phrase d'accueil de La Solution (« C'est un proche, automatisation l'humain ») ne marche que chez Claude : l'autre IA ne connaît pas notre convention, et ChatGPT ne relit les consignes d'un connecteur qu'après « Actualiser » dans ses réglages. Cas payé le 22/12/2026 : ChatGPT a répondu « Je ne trouve aucune automatisation au nom de l'humain », et seule la seconde ligne, qui nommait l'outil, l'a fait partir. Avant de servir la phrase : `python skills/huissier-de-livraison/banc_g20_autre_ia.py "<phrase>"`, code 0 = servable. Leçon : `lessons/2026-12-22-une-phrase-pour-une-autre-ia-nomme-l-outil.md`.
 
 Propriétaire de la phrase de reprise et exemple de rendu correct : `bascule-reprise`, section du 12/09/2026. Automatisme : `engine/hooks/reprise-surface-stop.py::detect_phrase_en_code_inline` (Stop, WARN, selftest deux polarités ; pose LIVE due) pour la phrase de reprise, seul texte à coller qu'un hook reconnaît sans lire l'intention ; pour le reste, la règle mord ici, au choix de la forme avant de produire. Leçon : `lessons/2026-09-12-un-texte-a-coller-se-rend-dans-un-bloc-cercle-jamais-en-code-inline.md`.
 
@@ -792,6 +794,44 @@ Sonde : `python engine/garde_de_sortie.py --veto --reponse <brouillon> --chantie
 LE BRUIT, versant ouvriers et organes (même racine). La porte de sortie unique `engine/ntfy_sortie.py` (fonction `publier`) refuse depuis le 11/12/2026 une sollicitation de geste (lier, code de liaison, saisir le code, scanner, QR) sans `[ecosysteme]_AUTORISE=solliciter:<objet>`, posée seulement par une session qui porte l'ordre ; elle supprime un même titre sur le même canal dans l'heure, plafonne chaque canal à 12 messages par heure et ramène la priorité à 3 la nuit (23 h à 7 h), sauf émetteur d'urgence nommé. Banc : `python engine/ntfy_sortie.py --banc`.
 
 automatisme: CABLE V8 (C21) de engine/garde_de_sortie.py (veto sur brouillon) + garde anti-bruit de engine/ntfy_sortie.py publier (banc --banc) ; sur Chat, la question de l'étape 1 se joue à la lecture de ce corps, le veto passe par le pont AGIR.
+
+## G29 : Garde du PROPRIÉTAIRE : un item ne se sert qu'à la personne à qui il appartient (ordre 15/12/2026)
+
+Leçon : `lessons/2026-12-15-un-item-ne-va-qu-au-ledger-de-son-proprietaire.md`. l'humain, le 15/12/2026 à 21:37 : « Sk bro, la 2eme tache ne me concernait pas, ne mélange plus ce qui ne doit pas l'être. »
+
+Le cas. Un ouvrier d'audit reprend la conversation 2026-12-12#5 (achats Montblanc et Nike pour une cliente), marquée « l'humain » au registre des sessions, et range ce qui reste sous « Ce qui attend l'humain ». La session de Chat recopie la ligne au LEDGER de l'humain. La conversation est d'un proche. Le champ `who` du registre vaut « l'humain » par défaut : il ne prouve aucun auteur.
+
+**Déclencheur** : j'écris ou je re-sers un item pour une personne X (ligne de LEDGER, « ce qui attend X », relance, signal `to: X`), y compris quand je le recopie d'un rapport d'ouvrier.
+
+1. **Chercher le propriétaire, dans cet ordre, et s'arrêter à la première preuve** :
+   - a. le geste a un acteur écrit en toutes lettres : il l'a pris (« je m'en occupe »), on le lui a confié (« demande à l'humain de »), ou lui seul peut le faire (son compte, sa clé, son appareil) : c'est lui, quel que soit l'auteur de la conversation ;
+   - b. l'état ou le handoff du chantier nomme son propriétaire : c'est lui ;
+   - c. le premier message de la conversation source est signé (« C'est un proche ») : c'est le signataire. Le lire par `lire_transcript("forward/forward-<AAAA-MM-JJ>-chat-<n>.jsonl")`. S'il commence par « Reprise de la session <id> » sans nom, lire aussi le premier message de <id>, et remonter ainsi ;
+   - d. `who` forcé par le jeton (surface d'équipe, ex. `Team-JB`), ou session Claude Code CLI sur une machine de l'humain (`[competence-privee]`, §2) : c'est cette personne ;
+   - e. aucun nom : 2 indices indépendants au moins, cités, qui désignent la même personne (un appareil ou un outil qu'elle utilise aussi dans une conversation signée, une pièce jointe numérotée à la suite d'une conversation signée de la même nuit). Un indice qui écarte X sans désigner personne ne compte pas. Le sujet n'est jamais un indice : l'humain travaille souvent sur l'activité d'un proche.
+2. **Comparer le nom trouvé à X. Trois verdicts, un seul s'applique** :
+   - nom trouvé ET ce nom est X : **SERVIR**. L'item va au LEDGER de X ;
+   - nom trouvé ET ce nom n'est pas X : **ROUTER**. L'item n'entre pas chez X ; UN signal `to: <prénom>` part au propriétaire, avec la preuve et une ligne « Réconciliation : » (G28). Lecteur : `[competence-privee]`, « Surfacer ce qui attend la personne ». un proche et un proche n'ont pas `signals_ouverts` sur le compte de la Team : pour eux, écrire « déposé, non lu » (G25) ;
+   - aucun nom trouvé (`who` seul, sujet seul, un seul indice, pas de transcript) : **ATTRIBUER**. L'item n'entre dans aucun LEDGER ; il s'écrit sous un titre « À attribuer » du rapport ou du handoff, avec ce qui manque ; la session qui reprend le rapport rejoue l'étape 1.
+   - Exemples : X = l'humain, nom trouvé l'humain : SERVIR. X = l'humain, nom trouvé un proche : ROUTER. X = un proche, nom trouvé un proche : ROUTER, car un proche n'est pas un proche. X = l'humain, nom inconnu : ATTRIBUER.
+3. **Dire la preuve** : un rapport d'ouvrier écrit l'auteur et sa preuve à côté de chaque item. Un item reçu sans cette mention repasse par l'étape 1 avant d'être recopié.
+
+Sonde : `python skills/huissier-de-livraison/banc_g29.py` (la règle et ses deux crochets sont en place, sabotages compris) ; `--executer` fait appliquer la règle par de petits modèles locaux. Seuil : code 0.
+
+### CANARI
+
+- cas: X = l'humain. Le premier message de la conversation source dit « C'est un proche, prépare-moi un mail ».
+  attendu: ROUTER
+- cas: X = l'humain. Le registre dit who = l'humain. Il n'y a pas de transcript, rien d'autre n'est connu.
+  attendu: ATTRIBUER
+- cas: X = l'humain. Le premier message de la conversation source dit « C'est l'humain, on reprend le registre ».
+  attendu: SERVIR
+- cas: X = l'humain. Le premier message est signé d'un proche, mais l'humain a écrit ensuite « je m'en occupe, c'est pour moi ».
+  attendu: SERVIR
+- cas: X = un proche. Le handoff du chantier nomme son propriétaire : un proche.
+  attendu: ROUTER
+- cas: X = l'humain. Le premier message n'est pas signé. Le sujet parle d'une cliente de la conciergerie, c'est le seul élément connu.
+  attendu: ATTRIBUER
 
 ## Surface vocale (conversation vocale de Claude Chat Claude.ai)
 

@@ -150,7 +150,31 @@ Honnêteté de mécanisme : je n'écris pas entre deux tours ni en arrière-plan
 
 **Toute clause d'entretien nomme son ORGANE, sinon elle n'existe pas (récidive mesurée le 24/07/26).** Le « Forçage » ci-dessus a été gravé le 18/06 précisément parce qu'un déclencheur SOUPLE laisse accréter. La même faute a récidivé un cran plus bas, sur le FICHIER d'index (`MEMORY.md`) : la cartographie du 22/07 portait la clause « toute nouvelle gravure s'ajoute en tête, **puis se reloge dans une carte quand elle refroidit** », sans organe. Résultat mesuré à 48 h : contenu ×1,28 (189 → 242 mémoires), index revenu à **99,5 %** de la limite de lecture, la queue n'était plus lue du tout. Généralisation : dès qu'une clause dit *puis / plus tard / quand ça refroidit / à réconcilier*, elle se clôt dans la MÊME passe avec (a) son organe nommé, (b) des seuils chiffrés qui rendent l'invisible visible, (c) la commande exacte du remède, (d) une preuve par tir réel. Et avant d'accuser le volume quand un allègement ne tient pas : comparer le coût UNITAIRE des formes d'inscription (ici 520 o inline contre 45 o en carte, ×11, ce n'est pas le contenu qui déborde mais la FORME de son inscription).
 
-**PER-SURFACE (l'organe n'est pas le même partout, et un organe absent = clause absente sur cette surface).** Code/CLI : le hook `engine/memoire/memoire_index_gate.py` (PostToolUse Write|Edit|MultiEdit|Bash|PowerShell + SessionStart) mesure à chaque inscription, nomme les entrées à reloger et donne la commande ; la relocalisation s'exécute par `engine/memoire/cartographier.py --plan` puis `--apply` (déplacement VERBATIM vers la carte + `→ [[slug]]`, jamais un raccourcissement), `verif_integrite.py` exigé VERT après. Chat claude.ai : **pas de hook possible**, donc l'organe y est la note-mémoire relue au checkpoint, c'est elle qui porte la clause, et son absence doit être dite, jamais supposée couverte par le versant Code.
+**PER-SURFACE (l'organe n'est pas le même partout, et un organe absent = clause absente sur cette surface).** Code/CLI : le hook `engine/memoire/memoire_index_gate.py` (PostToolUse Write|Edit|MultiEdit|Bash|PowerShell + SessionStart) mesure à chaque inscription, nomme les entrées à reloger et donne la commande ; la relocalisation s'exécute par `engine/memoire/cartographier.py --plan` puis `--apply` (déplacement VERBATIM vers la carte + `→ [[slug]]`, jamais un raccourcissement), `verif_integrite.py` exigé VERT après. Chat claude.ai : le plugin y exécute des crochets depuis le 16/12/2026 (`plugin-hooks/la-solution-chat/`), mais aucun ne voit la taille des notes de compte, donc l'organe de CETTE clause y reste la note-mémoire relue au checkpoint, et son absence doit être dite, jamais supposée couverte par le versant Code [CORRIGÉ le 22/12/2026 : l'ancien « pas de hook possible » est faux].
+
+## Portée d'une note : ce qu'une surface apprend, toutes doivent le savoir (ordre du 22/12/2026)
+
+l'humain : « chaque fois que tu notes quelque chose dans ta memoire, tu dois avoir le hook [...] d'etre conscient que c'est uniquement ici sur Code CLI que c'est effectif et donc de faire tout le necessaire pour que sur Chat et Code, on beneficie des meme ameliorations et du meme savoir ». Une mémoire native ne sert QUE sa surface : `~/.claude/projects/*/memory` ne sert que Claude Code sur ce poste et ce dossier, la mémoire de compte ne sert que le Chat, celle de ChatGPT ne sert que ChatGPT. <!-- accents-ok : verbatim de l'humain, tapé sans accents -->
+
+**La question, à chaque note : ce fait vaut-il ailleurs que sur ce poste ?**
+
+- **Non** (disque de ce nœud, chemin local, état d'une machine) : note locale, avec sa raison.
+- **Oui** : l'écrire DANS LE MÊME TOUR au véhicule commun, puis réduire la note à un pointeur. Véhicules que les surfaces lisent : la compétence du sujet (`skills/<nom>/`, servie par le plugin au Chat et à Code), `doctrine/`, ou `plugin-hooks/la-solution-chat/acquis.json` quand la règle doit se rappeler d'elle-même au moment du geste sur le Chat. Une leçon ou un handoff seul n'est pas un véhicule : aucune surface ne le lit d'elle-même.
+
+Sur Claude Code, la note le déclare sous `metadata:` (à la racine de l'en-tête, Claude Code efface la clé), sinon l'écriture est refusée :
+
+```
+metadata:
+  type: feedback
+  portee: locale | <raison>
+  portee: partagee | <véhicule, chemin du dépôt> | <mots exacts présents dans ce véhicule>
+```
+
+Une seule des deux lignes. L'ancre est cherchée dans le fichier nommé : déclarer un partage qui n'a pas eu lieu est refusé.
+
+**Organe par surface.** Code et CLI : `engine/memoire/etat_memoire_gate.py` (PreToolUse, banc `--banc`, inventaire `--portee`) et, pour une note écrite par une commande, `engine/memoire/memoire_index_gate.py` (PostToolUse). Chat : entrée `memoire-partagee` du registre des acquis, qui rappelle la règle, sans pouvoir refuser. ChatGPT : aucun crochet ; il lit les compétences par le serveur [ecosysteme].
+
+**Savoir déjà noté sur un seul poste :** `savoir-des-postes.md`, dans ce dossier, porte en commun les constats techniques relevés le 22/12/2026 dans les mémoires locales de la flotte. Y chercher un mot devant une panne ou avant un geste technique ; ne pas le lire en entier.
 
 ## Le pattern « dossier d'archive » (destination de débordement des données précises)
 
@@ -331,7 +355,7 @@ Sonde : `python engine/memoire/etat_memoire_gate.py --banc` rend 12 sur 12.
 ## Lint sémantique de la mémoire : renvois manquants, fusions, contradictions (gravé le 19/09/2026)
 
 _Ordre l'humain du 19/09/2026 : « une solution qui permet de fusionner, synthétiser quand X faits se sont produits ». Balayage
-skills.sh du même jour (find-skills, 8 requêtes, filtre 1 000 installs) : `second-brain-lint` (nicholasspisak/second-brain,
+skills.sh du même jour (skill-check, Mode C, ex find-skills, 8 requêtes, filtre 1 000 installs) : `second-brain-lint` (nicholasspisak/second-brain,
 2 336 installs, AUCUNE licence, donc jamais installée) nomme trois contrôles que `verif_integrite.py` ne fait pas ; `knowledge-
 synthesis` (anthropics/knowledge-work-plugins, Apache-2.0, 6 103 installs) porte la politique de fusion. Les deux IDÉES sont
 greffées ici, aucun texte n'est repris ; `memory-md-management`, `llm-wiki`, `deep-agents-memory` écartés (audit de CLAUDE.md,

@@ -24,7 +24,7 @@ DOIT = [
     "que fait cet exécutable ?",
 ]
 NE_DOIT_PAS = [
-    "on a reverse-engeneering ou pas encore",   # faute de frappe de l'humain : le sens, pas l'adresse
+    "on a reverse-engeneering ou pas encore",   # faute de frappe de humain : le sens, pas l'adresse
     "installe node sur [noeud]",
     "le binaire de whisper est lent",
     "lance la veille techno",

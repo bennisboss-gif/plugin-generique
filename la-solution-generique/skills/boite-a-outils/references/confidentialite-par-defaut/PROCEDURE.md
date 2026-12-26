@@ -141,6 +141,26 @@ Verbatim : « un hook et garde-fou sur toutes les apps qui anonymise ce qui doit
 
 Doctrine complète : `doctrine/anonymisation-avant-ia.md`. Leçon : `lessons/2026-09-27-un-texte-ne-part-vers-une-ia-hors-liste-blanche-qu-anonymise.md`.
 
+### Confier un texte à une autre IA : la cascade (ordre du 25/12/2026)
+
+Organe : `engine/anonymiseur/ia_tierce.py`. Une IA locale repère les données, le code les remplace, l'IA tierce travaille, le code remet les vraies valeurs. Gemini, DeepSeek, Kimi, Qwen, GLM. Claude et ChatGPT restent de confiance et n'y passent pas.
+
+1. **Ai-je besoin d'une autre IA ?** Oui seulement si la personne la demande, ou si elle fait nettement mieux que moi sur cette tâche. Non : je réponds moi-même, sans parler d'anonymisation. Aucune alerte dans ce cas.
+2. **J'envoie la demande** `{"texte": "...", "consigne": "...", "alias": "gemini-flash"}`.
+   - Compte de l'humain et d'un proche, et ChatGPT : LIVE AGIR, `write_file` avec noeud = [noeud] vers `[profil-utilisateur]<mot>.json`, puis `run_powershell` avec noeud = [noeud] : `python [profil-utilisateur] <ce fichier>`. [noeud] éteint : même geste avec noeud = [noeud]. Le script efface le fichier.
+   - un proche et un proche : LIVE AGIR, `utiliser_service`, service `ia-tierce`, POST `/demande`.
+3. **Je lis `etat`** :
+
+| etat | Ce que ça veut dire | Mon geste |
+|---|---|---|
+| OK | [noeud], sinon [noeud], [noeud], [noeud], [noeud] a repéré les données | donner `reponse` |
+| RELAIS | aucun poste local ne répond, rien n'est parti | relire le texte, rappeler avec `relais` = chaque nom, société, coordonnée, adresse recopiés exactement ; ne pas alerter la personne |
+| CHOIX | je ne peux pas repérer moi-même (`relais_impossible` = true), rien n'est parti | prévenir la personne avec le message rendu ; après son oui seulement, `choix_utilisateur` = `envoyer` ; vaut aussi pour un proche et un proche |
+| PANNE | l'IA tierce ne répond pas | autre alias, ou répondre moi-même |
+| REFUS | alias inconnu ou texte vide | corriger la demande |
+
+Limites à dire quand elles comptent : ni image, ni PDF, ni audio ; un nom de deux lettres peut passer ; un texte sans nom peut trahir quelqu'un par son contexte. Preuves : `banc_anonymiseur.py` famille I (cascade), `banc_ia_tierce_reel.py <poste>` (120 textes fictifs sur un vrai poste).
+
 ## Le portrait d'une personne sur le compte partagé (règle du 12/12/2026)
 
 Posée le 12/12/2026 par le propriétaire de cette compétence (signal SIG-2026-12-07T1900Z-confidentialite-portrait-d-un-tiers, relevé par le correcteur de `[competence-privee]`), en prolongement de `doctrine/degres-de-sensibilite.md`. Le compte Claude est partagé : n'importe qui peut ouvrir une conversation et demander un bilan sur quelqu'un d'autre. Défaut minimal et réversible, l'humain peut l'élargir.

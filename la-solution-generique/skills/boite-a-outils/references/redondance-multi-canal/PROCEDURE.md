@@ -50,6 +50,27 @@ Cinq clauses, chacune née d'une mesure :
 
 L'échelle ne relâche AUCUNE des exigences 2 (Indépendance), 3 (Vérification) et 4 (Fraîcheur) ci-dessus : elle leur ajoute la profondeur, la clause de cause racine et la date par rang. Compose avec `fallback-partout` (la maxime : la dégradation ordonnée = la MANŒUVRE quand un échelon tombe ; l'échelle = la POSTURE cible à re-tenir juste après). Première instance : l'échelle DNS des quatre postes fondateurs, table dans `state/redondance-parfaite-cloud-local.md` section 6.1, source vivante `state/redondance/echelle-dns/<NOEUD>.json` (écrite par `engine/reseau/echelle_dns.py --sonder`, chantier `redondance-council-dns` du 06/09/2026).
 
+### Un organe rendu obsolète se range, il ne se supprime pas (ordre du 21/12/2026)
+
+> « si on peut on relègue les méthodes obsolètes pour en faire des sources secondaires ou fallback, c'est mieux que simplement supprimer, si c'est inutilement énergivore [...] tu en faire une source dormante que tu activeras au besoin »
+
+Quand une capacité native couvre un organe maison, l'organe prend un rang de CETTE échelle, aucun vocabulaire parallèle. DORMANT est un statut hors profondeur : installé, éteint, avec son geste de réveil écrit ; il compte pour zéro tant qu'il n'est pas réveillé et sondé. Leçon : `lessons/2026-12-21-un-mot-de-l'humain-qui-a-deja-un-canon-se-cherche-avant-d-etre-repris.md`.
+
+### L'échelle des échanges entre sessions (validée par l'humain le 22/12/2026)
+
+Verbatim : « lorsqu'il y a un risque de conflit ou une information capital a transmettre [...] tu postes sur le bus et les autres conversations s'en rendent compte [...] et l'ignorent si il ne les concerne pas, mais ils le lisent tous ». Le canal se choisit par une question : la session à prévenir est-elle sur la même machine, et une seule est-elle concernée ?
+
+| Rang | Canal | Portée | Preuve datée |
+|---|---|---|---|
+| Primaire entre machines, et avec Claude Chat Claude.ai et ChatGPT | le bus (`poster_bus`, kind `coord`) | toutes les sessions, tous les postes | 22/12/2026 00:19 : posté de [noeud], montré sans demande dans une session neuve sur [noeud] et sur [noeud] |
+| Primaire sur une même machine | `SendMessage` (nom rendu par `ListAgents`) | une session du même poste ; ne traverse pas les machines | 22/12/2026 : aller à 00:08, puis aller et retour entre deux pilotes à 00:32, sur [noeud] |
+| Secondaire | registre des sessions (`sessions_view`, `sessions_conflicts`) et signaux du dépôt | qui travaille sur quoi ; lu au démarrage, pas en direct | 22/12/2026 00:31 : le registre a rendu les deux sessions du chantier |
+| Repli | relais Git (`handoffs/<chantier>/_LATEST.json`) | survit à la mort de la session | 22/12/2026 00:30 : un pilote a repris le chantier par ce seul fichier |
+| Dormant | Remote Control | postes branchés sur le même compte seulement | rangé, pas supprimé ; il ne se réveille que si les rangs du dessus sont muets |
+
+- Un risque de conflit d'écriture va TOUJOURS au bus, même si l'autre session est sur la même machine : une troisième peut être concernée.
+- Claude Chat Claude.ai et ChatGPT ne sont prévenus par aucun hook : ils lisent le bus quand ils appellent `lire_bus`. Pour eux, le bus prouve le dépôt, jamais la lecture.
+
 ### Énoncé canonique
 
 ÉCHELLE DE REDONDANCE (ordre du 06/09/2026, remplace l'échelle à quatre échelons du 18/07/2026 ; maison = skills/redondance-multi-canal, la maxime et le registre reprennent ce bloc à l'identique).
@@ -328,6 +349,11 @@ actifs.
 existait, personne ne l'a sondée. **Sonder la source versionnée AVANT de chercher un canal.**
 
 **DETTE OUVERTE, nommée :** un canal binaire propre conteneur vers flotte reste à poser.
+[SOLDÉE le 23/12/2026, session Chat 2026-12-23#45, sans hébergeur tiers]
+
+- **Nœud vers bac à sable :** `run_powershell` imprime le fichier en base64 sur une seule ligne (`[Convert]::ToBase64String([IO.File]::ReadAllBytes($f))`), `_save_result_to_file` à true. Le résultat est écrit dans le bac à sable, hors du contexte (116 887 octets d'un coup). Décoder la ligne la plus longue, jamais ce qui est entre deux marqueurs en lettres : « FIN » existe aussi dans du base64. Fichier du dépôt : par [noeud], `git fetch` d'abord.
+- **Bac à sable vers nœud :** `write_file` avec `sha256:<empreinte>:<chemin>` à la place du contenu, pour un texte de 2 000 caractères au moins. Un fichier qui contient des images en base64 est refusé : le fabriquer sur le nœud.
+- Comparer l'empreinte dans les deux sens. Leçon : `lessons/2026-12-23-chat-45-un-binaire-d-un-noeud-entre-dans-le-bac-a-sable-par-le-resultat-enregistre.md`.
 
 <!-- greffe-compter-les-canaux-avant-de-dire-je-ne-peux-pas-2026-08-26 -->
 ## Avant d'ecrire « je ne peux pas », COMPTER les canaux (26/08/2026)

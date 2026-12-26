@@ -27,6 +27,8 @@ Refonte du 17/07/26 (ordre) : tous les déclencheurs explicites sont RETIRÉS (`
 - **Face 2, la réécriture d'un texte fourni (à la demande).** Documents, emails, rapports, notes, présentations, copie marketing ou éditoriale.
 - **Hors périmètre, jamais touché :** les formats obligatoires de l'écosystème (ligne de DURÉE en tête, section « En clair », récapitulatif FAIT/RESTE de `garde-de-sortie` C12, LEDGER, ligne de JAUGE, phrases de reprise copiables, blocs de code, commandes, chemins, identifiants, sorties d'outils) et les livrables gouvernés par une charte propre (`fabrique-de-document`, `[competence-privee]`), où l'humanisation passe par LEURS standards. Le gate applique la même frontière : il ne lit que la prose, jamais un bloc de code, un chemin ni une URL. [CORRIGÉ le 07/12/2026 : pour la DURÉE, « En clair », le récapitulatif FAIT/RESTE et le LEDGER, ce sont leur PRÉSENCE et leur FORMAT qui sont hors périmètre ; leur prose reste humanisée. Le gate n'exclut que la ligne de JAUGE, le code inline, les chemins et les URL (`.claude/hooks/humanizer_gate.py`, liste des masques) : il lit le reste comme de la prose]
 
+- **Texte destiné au public (site, légende, brochure, publication) :** les tournures refusées par l'humain et un proche sont des familles, dans `skills/[competence-privee]/scripts/phrases-ia.json` **[CÂBLÉ]** : `controle_textes.py --libre` ou `--legendes`, le veto V10 de `engine/garde_de_sortie.py`, et chaque construction du site d'[societe] (24/12/2026).
+
 ## Invariants
 
 - **Sens préservé à 100 %.** Améliorer la forme, jamais le fond.

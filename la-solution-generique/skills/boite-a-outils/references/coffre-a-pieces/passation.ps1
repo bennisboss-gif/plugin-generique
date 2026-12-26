@@ -2,7 +2,7 @@
 #
 # LE PRINCIPE, EN UNE LIGNE : le bus transporte un POINTEUR, jamais une CHARGE.
 # Le bus (ntfy/R2) est un canal de MESSAGES : il ne peut pas porter une image, un log de 40 Mo ni
-# un dossier. Constat de l'humain (19/07/2026) : « je t'envoyais des screenshots en disant a Haiku de
+# un dossier. Constat de humain (19/07/2026) : « je t'envoyais des screenshots en disant a Haiku de
 # les envoyer a l'ID de la conv, mais en realite il extrait seulement le texte et c'est normal, le
 # bus n'est pas un hebergeur d'images ». Exact -- et la reponse n'est pas de muscler le bus, c'est
 # de poser la charge dans un MAGASIN ADRESSABLE et de ne faire voyager que son ADRESSE.
@@ -11,7 +11,7 @@
 #   Qui doit LIRE la charge ?
 #     - une conv sur CETTE machine .................. VOIE 1  dossier local        <- ce script
 #     - une conv sur un AUTRE noeud de la flotte .... VOIE 2  R2 / partage tailnet
-#     - l'humain ou une surface HORS flotte (Chat
+#     - humain ou une surface HORS flotte (Chat
 #       claude.ai, mobile, autre compte) ............ VOIE 3  R2 + URL
 #   Toujours prendre la PORTEE MINIMALE qui couvre le lecteur : moins de portee = moins de
 #   transport, moins de dependances, moins d'exposition.
@@ -93,7 +93,7 @@ if ($PSCmdlet.ParameterSetName -eq 'Nouvelle') {
   New-Item -ItemType Directory -Force -Path (Join-Path $P 'captures') | Out-Null
 
   # Le harnais de capture silencieuse VOYAGE AVEC la passation : la conv qui reprend n'a rien a
-  # reconstruire, et surtout elle n'a aucune excuse pour afficher une fenetre a l'ecran de l'humain.
+  # reconstruire, et surtout elle n'a aucune excuse pour afficher une fenetre a l'ecran de humain.
   #
   # DEFAUT CORRIGE (constate 3 h apres la 1re livraison, 19/07) : une copie embarquee devient un
   # FORK PERIME des que l'amont bouge -- et il bouge. Une session soeur a reecrit ce harnais
@@ -127,7 +127,7 @@ Le canonique fait foi, toujours.
 # PASSATION -- $t
 
 > **Tu es la conv qui reprend.** Ce dossier contient TOUT le necessaire. Tu n'as rien a
-> reconstruire, rien a deviner, rien a demander a l'humain. Lis-le en entier, puis execute.
+> reconstruire, rien a deviner, rien a demander a humain. Lis-le en entier, puis execute.
 
 | | |
 |---|---|
@@ -171,7 +171,7 @@ Ne travaille JAMAIS dans ``[racine-locale]`` : cree ton worktree.
 
 ## 5. CONTEXTE LIE (pour comprendre, pas a refaire)
 
-(briefs verbatim de l'humain, decisions deja prises, pieges deja payes)
+(briefs verbatim de humain, decisions deja prises, pieges deja payes)
 
 ## 6. QUAND TU AS FINI
 
@@ -234,13 +234,13 @@ if ($PSCmdlet.ParameterSetName -eq 'Capturer') {
   $sortie = Join-Path $dest $nomFichier
 
   if ($Fenetre) {
-    # Fenetre d'une APPLICATION : bureau Windows separe, RIEN ne s'affiche a l'ecran de l'humain.
+    # Fenetre d'une APPLICATION : bureau Windows separe, RIEN ne s'affiche a l'ecran de humain.
     $h = Join-Path $P 'capture-silencieuse.ps1'
     if (-not (Test-Path $h)) { $h = Join-Path $PSScriptRoot '..\sdi-empaquetage\capture-silencieuse.ps1' }
     if (-not (Test-Path $h)) { throw "Harnais capture-silencieuse.ps1 introuvable : ni dans la passation, ni dans sdi-empaquetage." }
     & powershell.exe -NoProfile -STA -File $h -Exe $Fenetre -Args $FenetreArgs -Sortie $sortie
   } else {
-    # ECRAN ENTIER : sert au troubleshoot d'un noeud (voir ce que l'humain voit).
+    # ECRAN ENTIER : sert au troubleshoot d'un noeud (voir ce que humain voit).
     Add-Type -AssemblyName System.Drawing, System.Windows.Forms
     Add-Type -Namespace PSN -Name D -MemberDefinition '[DllImport("user32.dll")] public static extern bool SetProcessDPIAware();' -ErrorAction SilentlyContinue
     try { [void][PSN.D]::SetProcessDPIAware() } catch { }
@@ -341,7 +341,7 @@ if ($PSCmdlet.ParameterSetName -eq 'Publier') {
 
   # ASSERTION DE LIVRAISON : r2_put rend 0 des lors que le DEPOT est prouve, meme si le presign
   # a echoue ensuite (creds lisibles mais duree refusee, disque plein...). Sans ce controle, on
-  # annoncerait une voie 3 "livree" alors qu'aucune URL n'existe -- et l'humain le decouvrirait en
+  # annoncerait une voie 3 "livree" alors qu'aucune URL n'existe -- et humain le decouvrirait en
   # cliquant. On verifie donc que le fichier promis EXISTE et n'est pas vide.
   $urlsManquantes = @()
   if ($Signer) {
@@ -365,7 +365,7 @@ if ($PSCmdlet.ParameterSetName -eq 'Publier') {
     $jours = [math]::Round($Expire / 86400, 1)
     Write-Output ""
     Write-Output "VOIE 3 -- URLs signees ecrites dans : $(Join-Path $P '_urls-signees')"
-    Write-Output "Valables $Expire s (~$jours jours). Un lecteur HORS flotte (l'humain sur mobile, une"
+    Write-Output "Valables $Expire s (~$jours jours). Un lecteur HORS flotte (humain sur mobile, une"
     Write-Output "conv claude.ai, un autre compte) les ouvre SANS aucun credential."
     Write-Output "ELLES NE SONT PAS AFFICHEES ICI et se traitent COMME UN SECRET : quiconque les"
     Write-Output "obtient lit la charge. Ne les colle ni dans un log, ni dans un commit, ni sur le bus."
